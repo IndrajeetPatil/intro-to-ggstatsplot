@@ -96,7 +96,6 @@ The presentation format is Quarto RevealJS (`theme: simple`). Custom styles are 
 - **Statistical Graphics:** Executed ggplot2 figures render at high resolution (`fig-dpi: 300`) and are centered on slide canvases (`fig-align: center`).
 - **Cards:** Rounded pill containers (`border-radius: 25px; padding: 20px;`) with warm apricot/peach backings.
 - **Title & Overview Images:** Use `.nostretch` and explicit dimensions to maintain stable proportions in both linear and vertical scroll views.
-- **Icons:** SVG mask icons (`.deck-icon`) using Font Awesome Free paths rendered in `currentColor`.
 
 ## Do's and Don'ts
 
