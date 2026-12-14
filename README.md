@@ -1,6 +1,6 @@
 # Statistical Visualizations with {ggstatsplot}: A Biography
 
-[![Build and Deploy Presentation](https://github.com/IndrajeetPatil/intro-to-ggstatsplot/actions/workflows/build-presentation.yaml/badge.svg)](https://github.com/IndrajeetPatil/intro-to-ggstatsplot/actions/workflows/build-presentation.yaml)
+[![Build and Deploy Presentation](https://github.com/IndrajeetPatil/intro-to-ggstatsplot/actions/workflows/build-presentation-r.yaml/badge.svg)](https://github.com/IndrajeetPatil/intro-to-ggstatsplot/actions/workflows/build-presentation-r.yaml)
 
 This presentation tells the story of [`{ggstatsplot}`](https://www.indrapatil.com/ggstatsplot/), an R package for creating publication-ready plots with statistical details included in the plots themselves.
 
