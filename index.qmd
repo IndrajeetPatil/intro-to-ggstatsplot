@@ -36,7 +36,12 @@ execute:
   warning: false
   message: false
   cache: false
-keywords: ["ggstatsplot", "data visualization", "statistical reporting", "software development", "R package"]
+keywords:
+  - "ggstatsplot"
+  - "data visualization"
+  - "statistical reporting"
+  - "software development"
+  - "R package"
 description-meta: "A presentation on the development of {ggstatsplot} R package for statistical visualizations."
 license: "CC0 1.0 Universal"
 pagetitle: "Statistical Visualizations with {ggstatsplot}: A Biography"
