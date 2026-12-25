@@ -171,8 +171,9 @@ The Datasaurus examples have very different shapes despite similar summary stati
 
 ::::: {.column width="50%"}
 
-::: {.picture}
-![](media/ggbooks.webp){height="380" fig-alt="Covers of The Grammar of Graphics by Leland Wilkinson and ggplot2: Elegant Graphics for Data Analysis by Hadley Wickham."}
+::: {.picture .covers}
+![](media/cover-grammar-of-graphics.webp){height="380" fig-alt="Cover of The Grammar of Graphics, second edition, by Leland Wilkinson."}
+![](media/cover-ggplot2.webp){height="380" fig-alt="Cover of ggplot2: Elegant Graphics for Data Analysis, second edition, by Hadley Wickham."}
 :::
 
 ::: {.caption}
@@ -1344,46 +1345,6 @@ It...
 The benefits include ready-made plots, less manual transcription, and clearer presentation of effect sizes and uncertainty. They support inspection and reporting; they do not establish that a chosen model is scientifically appropriate. That judgement remains with the analyst.
 :::
 
-## Simplified data analysis workflow
-
-::: {.picture}
-![](media/ds_workflow.webp){width="100%" fig-alt="Data analysis proceeds from import and tidying into an iterative cycle of transformation, visualization, and modeling, followed by communication."}
-:::
-
-::: {.caption}
-**Quick insight** into data by combining visualization and modeling!
-:::
-
-::: footer
-[(Grolemund & Wickham, *R for Data Science*, 2017)](https://r4ds.had.co.nz/)
-:::
-
-::: {.notes}
-The data-science workflow moves between transformation, visualisation, and modelling before communication. Bringing a plot and its analysis together can shorten that feedback loop, making it easier to notice patterns and revise the next analytical step.
-:::
-
-## Community Involvement {.split}
-
-::: {.stage .large}
-
-- 15 contributors (including bots)
-- 7 reverse dependencies
-- Widely covered in [YouTube videos](https://www.youtube.com/results?search_query=ggstatsplot) and [social media posts](https://x.com/search?q=ggstatsplot&src=typed_query)
-- Most tagged questions answered on [StackOverflow](https://stackoverflow.com/questions/tagged/ggstatsplot)
-- Hundreds of unique visitors every fortnight on [GitHub repo](https://github.com/IndrajeetPatil/ggstatsplot/)
-- Usage in a wide [range of fields](https://scholar.google.com/scholar?hl=en&scisbd=1&as_sdt=0%2C22&q=ggstatsplot&btnG=): psychology, biology, medicine, economics, etc.
-- Usage in data science training programs
-
-:::
-
-::: footer
-Sources (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors) and [CRAN reverse dependencies](https://cran.r-project.org/package=ggstatsplot)
-:::
-
-::: {.notes}
-Community participation includes code contributions, downstream packages, tutorials, and questions from users. The counts shown here are a snapshot of that activity. The broader point is that a package develops through the work and experience of people beyond its original author.
-:::
-
 ## A grain of salt {.split}
 
 ::: {.lede}
@@ -1398,8 +1359,9 @@ The "Golem of Prague" problem
 
 :::: {.stage}
 
-::: {.picture}
-![](media/golem-problem.webp){width="100%" fig-alt="Richard McElreath’s Statistical Rethinking book beside an illustration of the Golem of Prague, warning that tools execute instructions without understanding intent."}
+::: {.picture .covers}
+![](media/cover-statistical-rethinking.webp){height="450" fig-alt="Cover of Statistical Rethinking, second edition, by Richard McElreath."}
+![](media/golem-of-prague.webp){height="450" fig-alt="Painting of the clay Golem of Prague standing beside a bearded rabbi, a reminder that tools execute instructions without understanding intent."}
 :::
 
 ::::
