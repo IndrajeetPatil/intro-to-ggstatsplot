@@ -1,5 +1,464 @@
-.slide-number-a {
+/* Geist is licensed under the SIL Open Font License 1.1 (media/fonts/OFL.txt). */
+@font-face {
+  font-family: "Geist";
+  src: url("media/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("media/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --canvas: #000000;
+  --surface: #0a0a0a;
+  --ink: #ededed;
+  --secondary: #a1a1a1;
+  --hairline: #2e2e2e;
+  --blue: #52a8ff;
+
+  --r-background-color: var(--canvas);
+  --r-main-font: "Geist", Arial, sans-serif;
+  --r-main-font-size: 24px;
+  --r-main-color: var(--ink);
+  --r-heading-font: "Geist", Arial, sans-serif;
+  --r-heading-color: var(--ink);
+  --r-code-font: "Geist Mono", Menlo, monospace;
+  --r-link-color: var(--ink);
+  --r-link-color-hover: var(--blue);
+
+  --mermaid-bg-color: var(--canvas);
+  --mermaid-edge-color: #707070;
+  --mermaid-fg-color: var(--ink);
+  --mermaid-fg-color--lighter: var(--ink);
+  --mermaid-fg-color--lightest: var(--secondary);
+  --mermaid-label-bg-color: var(--canvas);
+  --mermaid-label-fg-color: var(--ink);
+  --mermaid-node-bg-color: #1f1f1f;
+  --mermaid-node-fg-color: var(--ink);
+}
+
+/* Base typography */
+.reveal-viewport {
+  background-color: var(--canvas);
+}
+
+.reveal {
+  font-family: var(--r-main-font);
+  font-size: var(--r-main-font-size);
+  font-size-adjust: from-font;
+  color: var(--ink);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section h1,
+.reveal .slides section h2 {
+  margin: 0 0 24px;
+  color: var(--ink);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.reveal .slides section h2 {
+  font-size: 48px;
+}
+
+.reveal .slides section h2 code {
+  font-size: 0.78em;
+  letter-spacing: -0.06em;
+}
+
+/* Subheads that tell two blocks of content apart. */
+.reveal .slides section .label {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--ink);
   font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.reveal .slides section p:has(> .label:only-child) {
+  margin: 0;
+}
+
+.reveal .slides section p {
+  margin: 0 0 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.reveal .slides section .lede p {
+  color: var(--secondary);
+  font-size: 22px;
+}
+
+.reveal .slides a:not(.sourceLine),
+.reveal .footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #707070;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.reveal .slides a:not(.sourceLine):hover,
+.reveal .footer a:hover {
+  color: var(--blue);
+  text-decoration-color: currentcolor;
+}
+
+.reveal a:focus-visible,
+.reveal pre:focus-visible,
+.reveal code:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Hero and section dividers. The repeated class outranks Quarto's title-slide
+   sizing. Reveal copies slide classes to the matching background element. */
+.reveal .slide-background.hero .slide-background-content,
+.reveal .slide-background.title-slide .slide-background-content {
+  background-image:
+    linear-gradient(to bottom, transparent 20%, var(--canvas) 85%),
+    conic-gradient(
+      from 158deg at 78% -12%,
+      transparent 0deg,
+      rgb(200 210 255 / 26%) 10deg,
+      rgb(200 210 255 / 6%) 21deg,
+      rgb(200 210 255 / 20%) 32deg,
+      transparent 44deg
+    );
+}
+
+.reveal.reveal.reveal .slides section.title-slide h1 {
+  font-size: 96px;
+}
+
+.reveal .slides section.title-slide h1,
+.reveal .slides section.title-slide > .lede {
+  max-width: 75%;
+}
+
+.reveal .slides section.title-slide {
+  text-align: left;
+}
+
+.reveal .slides section.title-slide > .lede p {
+  color: var(--secondary);
+  font-size: 26px;
+}
+
+.reveal .slides section.hero h2 {
+  max-width: 56%;
+  margin: 130px 0 32px;
+  font-size: 76px;
+}
+
+.reveal .slides .mark {
+  position: absolute;
+  top: 120px;
+  right: 60px;
+}
+
+.reveal .slides .mark p {
+  margin: 0;
+}
+
+.reveal .slides .mark img {
+  display: block;
+  filter: drop-shadow(0 0 60px rgb(200 210 255 / 28%));
+}
+
+.reveal.reveal.reveal .slides section.closing h1 {
+  max-width: none;
+  font-size: 56px;
+}
+
+.reveal .slides section.closing > .statement {
+  max-width: none;
+}
+
+/* Grey running text whose key phrases are set in ink. */
+.reveal .slides section .statement p {
+  max-width: 1040px;
+  color: var(--secondary);
+  font-size: 38px;
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.reveal .statement strong,
+.reveal .statement code {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* One-third / two-thirds layout: heading and context left, evidence right.
+   Floats let any number of left-hand blocks stack beside one stage. */
+.reveal .slides section.split > h2,
+.reveal .slides section.split > .lede,
+.reveal .slides section.split > .context {
+  float: left;
+  clear: left;
+  box-sizing: border-box;
+  width: 31%;
+}
+
+.reveal .slides section.split > .stage {
+  display: flow-root;
+  margin-left: 35%;
+}
+
+.reveal .slides section .context > p:not(:has(.label)) {
+  color: var(--secondary);
+  font-size: 18px;
+}
+
+.reveal .slides section.split > .lede {
+  margin-bottom: 12px;
+}
+
+.reveal .columns {
+  display: flex;
+  gap: 32px;
+}
+
+.reveal .columns > .column {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.reveal .slides .columns > .column > :not(ul, ol) {
+  margin-left: 0;
+}
+
+/* Pictures and plots sit directly on the canvas, aligned with the text. */
+.reveal .slides .picture,
+.reveal .slides .cell-output-display:has(img) {
+  margin: 0 0 14px;
+}
+
+.reveal .slides .picture p,
+.reveal .slides .cell-output-display p {
+  margin: 0;
+  text-align: left;
+}
+
+.reveal .slides .picture img,
+.reveal .slides .cell-output-display img {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+/* Running text that is itself the exhibit. */
+.reveal .slides section .prose p {
+  color: var(--secondary);
+  font-size: 22px;
+}
+
+/* Leave room for the code block above a figure. */
+.reveal .slides .stage .cell-output-display img {
+  width: auto;
+  max-height: 520px;
+}
+
+/* A plot below a headline figure shares its column with other evidence. */
+.reveal .slides .figure-stat ~ .cell .cell-output-display img {
+  width: 450px;
+  height: auto;
+}
+
+/* Stacked code-and-figure pairs share the slide height. */
+.reveal .slides .paired .cell-output-display img {
+  width: auto;
+  height: 275px;
+}
+
+.reveal .slides section .caption p {
+  margin-bottom: 0;
+  color: var(--secondary);
+  font-size: 20px;
+}
+
+.reveal .slides .caption:has(+ ul, + .grid) {
+  margin-bottom: 12px;
+}
+
+.reveal .caption strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Lists */
+.reveal .slides section ul {
+  display: block;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.reveal .slides section ul li {
+  margin: 0;
+  padding: 7px 0;
+  border-top: 1px solid var(--hairline);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.reveal .slides section ul li p {
+  margin: 0;
+}
+
+.reveal .slides section .large ul li {
+  padding: 13px 0;
+  font-size: 22px;
+}
+
+.reveal .slides section .grid ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+}
+
+.reveal .slides section .pills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reveal .slides section .pills ul li {
+  padding: 3px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Quotations */
+.reveal .slides section blockquote {
+  width: auto;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font-style: normal;
+}
+
+.reveal .slides section blockquote p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* Quoted findings: the topic runs into the quotation. */
+.reveal .slides section .points > p {
+  margin: 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--secondary);
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.reveal .slides section .points > p:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.reveal .points strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.reveal .slides sup {
+  font-size: 0.6em;
+  line-height: 0;
+}
+
+/* Headline figures */
+.reveal .slides section .figure-stat p {
+  min-height: 68px;
+  margin: 0 0 14px;
+  line-height: 1.35;
+  color: var(--secondary);
+  font-size: 18px;
+}
+
+.reveal .figure-stat strong {
+  margin-right: 8px;
+  color: var(--ink);
+  font-size: 48px;
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* Code */
+.reveal .slides div.sourceCode {
+  box-sizing: border-box;
+  margin: 0 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.reveal .slides pre,
+.reveal .slides pre.sourceCode {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 16px;
+}
+
+.reveal .slides pre code,
+.reveal .slides pre.sourceCode code {
+  box-sizing: border-box;
+  max-height: none;
+  padding: 12px 16px;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.reveal .slides .compact pre code,
+.reveal .slides .compact pre.sourceCode code {
+  font-size: 14px;
+}
+
+.reveal .slides .session pre code {
+  max-height: 540px;
+  font-size: 14px;
+}
+
+.reveal :not(pre) > code {
+  background: none;
+  color: inherit;
+  font-family: var(--r-code-font);
+  font-size: 0.92em;
+  letter-spacing: -0.02em;
 }
 
 /* Keep unselected lines readable; emphasize selected lines with a background. */
@@ -18,26 +477,136 @@
   pre
   code.has-line-highlights
   > span.highlight-line {
-  background-color: #f4f7fb;
-  box-shadow: inset 3px 0 #315e86;
+  background-color: #10233d;
 }
 
-/* Mermaid's default blue is too light on these diagrams' pastel nodes. */
-.reveal svg .nodeLabel p {
-  color: #222 !important;
+/* The highlight theme's comment grey is too dim on these surfaces. */
+.reveal .slides div.sourceCode code span.co {
+  color: var(--secondary);
 }
 
-/* Keep inline code readable on the deck's pale green cards. */
-.reveal :not(pre) > code {
-  color: #354478;
+/* Tables */
+.reveal .slides section table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 18px;
 }
 
-/* Reveal's default current-fragment blue is too light on the orange card. */
+.reveal .slides section table th,
+.reveal .slides section table td {
+  padding: 9px 12px;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+.reveal .slides section table :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.reveal .slides section table thead th {
+  border-top: 0;
+  color: var(--secondary);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Icons: original path data, drawn for this deck. */
+.reveal .icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background: currentcolor;
+  vertical-align: -4px;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.reveal .icon-check {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E");
+}
+
+/* Fragments that step through a list */
 .reveal .slides section .fragment.highlight-current-blue.current-fragment {
-  color: #0758a8;
+  color: var(--blue);
 }
 
-/* Quarto moves footers outside the extension's .slides link styling. */
-.reveal .footer a {
-  text-decoration: underline;
+.reveal .slides section .steps ul {
+  margin: 0;
+}
+
+/* Diagrams */
+.reveal .slides .mermaid svg {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Mermaid measures labels before Geist applies, so labels must not rewrap. */
+.reveal .slides svg .nodeLabel p,
+.reveal .slides svg .cluster-label p {
+  margin: 0;
+  color: inherit;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.reveal svg foreignObject {
+  overflow: visible;
+}
+
+.reveal .slides svg foreignObject > div {
+  display: flex !important;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Deck controls */
+.reveal .footer {
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+/* Numbered footnotes match the source line in the footer. */
+.reveal .slides section .aside-footnotes li,
+.reveal .slides section .aside-footnotes p {
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+.reveal .slides section .aside-footnotes a {
+  color: inherit;
+}
+
+.reveal .slide-number,
+.reveal .slide-number a {
+  background: none;
+  color: var(--secondary);
+  font-family: var(--r-main-font);
+  font-size: 15px;
+}
+
+.reveal .progress {
+  height: 2px;
+  color: var(--ink);
+}
+
+.reveal .slide-menu-button .fa-bars::before {
+  filter: brightness(0) invert(0.9);
+}
+
+.reveal button.read-aloud-button {
+  --read-aloud-background: var(--surface);
+  --read-aloud-foreground: var(--ink);
+
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+}
+
+@media (orientation: portrait) {
+  .reveal .footer {
+    box-sizing: border-box;
+    padding-inline: 48px;
+    font-size: 11px;
+  }
 }

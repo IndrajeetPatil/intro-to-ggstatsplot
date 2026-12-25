@@ -3,7 +3,8 @@ author: "Indrajeet Patil"
 format:
   revealjs:
     css: style.css
-    theme: simple
+    theme: black
+    highlight-style: github-dark
     revealjs-plugins:
       - a11y
       - read-aloud
@@ -17,6 +18,10 @@ format:
       text-spacing: false
       transcript: false
       slide-change-cue: false
+    width: 1280
+    height: 720
+    margin: 0.08
+    auto-stretch: false
     slide-number: true
     code-line-numbers: false
     preview-links: auto
@@ -29,7 +34,6 @@ format:
     code-link: true
     fig-dpi: 300
     fig-align: center
-    reference-location: document
 execute:
   echo: true
   eval: true
@@ -64,26 +68,18 @@ library(magrittr)
 set.seed(123)
 ```
 
-## Statistical Visualizations with {ggstatsplot}: A Biography {style="margin-top: 1em;"}
+## Statistical Visualizations with {ggstatsplot}: A Biography {.hero}
 
-:::: {.columns}
-
-::: {.column width='40%'}
-
-::: {style="margin-top: 0.5em; margin-bottom: 0.5em; font-size: 1em"}
-Indrajeet Patil<br>
+::: {.mark}
+![](media/logo.webp){height="400" fig-alt="ggstatsplot hexagonal logo: a person reading a book of statistics and plots."}
 :::
 
+::: {.lede}
+Indrajeet Patil
 :::
 
-::: {.column width='60%'}
-![](media/logo.webp){.relative fig-align="center" width="350" height="350" fig-alt="ggstatsplot hexagonal logo: a person reading a book of statistics and plots."}
-:::
-
-::::
-
-::: {.footer style="text-align: center; font-size: 0.55em; color: #666; position: absolute; bottom: 20px; left: 0; right: 0;"}
-Source code: [github.com/IndrajeetPatil/intro-to-ggstatsplot](https://github.com/IndrajeetPatil/intro-to-ggstatsplot){style="text-decoration: underline;"}
+::: footer
+Source code: [github.com/IndrajeetPatil/intro-to-ggstatsplot](https://github.com/IndrajeetPatil/intro-to-ggstatsplot)
 :::
 
 ::: {.notes}
@@ -92,48 +88,37 @@ Welcome. I’m Indrajeet Patil, and this is a retrospective on the development o
 
 # Genesis
 
+::: {.lede}
 Why a new software?
+:::
 
 ::: {.notes}
 The story begins with a question: why create another visualisation package when R already has powerful tools such as ggplot2? The motivation came from the gap between producing a plot and reporting the analysis clearly.
 :::
 
-## Life in the trenches (c. 2017, Harvard) {.smaller}
+## Life in the trenches (c. 2017, Harvard)
 
 :::: {.columns}
 
-::: {.column width='50%'}
+::: {.column .points width='50%'}
 
-:::{.callout-caution collapse=false appearance='default' icon=true}
+**Reporting errors.** "half of all published psychology papers contained at least one *p*-value that was inconsistent"^[[(Nuijten et al., *Behavior Research Methods*, 2016)](https://link.springer.com/article/10.3758/s13428-015-0664-2)]
 
-## External Stimulus
+**Interpretation errors.** "in 72% of cases, nonsignificant results were misinterpreted [to mean] that effect was absent"^[[(Aczel et al., *AMPPS*, 2018)](https://journals.sagepub.com/doi/pdf/10.1177/2515245918773742)]
 
-- **Reporting errors**: 
-
-> "half of all published psychology papers contained at least one *p*-value that was inconsistent"^[[(Nuijten et al., *Behavior Research Methods*, 2016)](https://link.springer.com/article/10.3758/s13428-015-0664-2)]
-
-- **Interpretation errors**: 
-
-> "in 72% of cases, nonsignificant results were misinterpreted [to mean] that effect was absent"^[[(Aczel et al., *AMPPS*, 2018)](https://journals.sagepub.com/doi/pdf/10.1177/2515245918773742)]
-
-- **Replication crisis**: 
-
-> "39% of effects were subjectively rated to have replicated the original result"^[[Open Science Collaboration, *Science*, 2015](https://www.science.org/doi/10.1126/science.aac4716)]
+**Replication crisis.** "39% of effects were subjectively rated to have replicated the original result"^[[(Open Science Collaboration, *Science*, 2015)](https://www.science.org/doi/10.1126/science.aac4716)]
 
 and more...
 
 :::
 
-:::
-
 ::: {.column width='50%'}
 
-:::{.callout-warning collapse=false appearance='default' icon=true}
+::::: {.picture}
+![](media/this-is-fine.webp){width="85%" fig-alt="A dog sits in a burning room saying, This is fine, illustrating complacency amid research problems."}
+:::::
 
-## Internal Response
-
-![](media/this-is-fine.webp){.relative fig-align="center" fig-alt="A dog sits in a burning room saying, This is fine, illustrating complacency amid research problems."}
-How to: 
+How to:
 
 - avoid reporting errors?
 - improve quality of statistical reporting?
@@ -141,8 +126,6 @@ How to:
 - interpret null results?
 - easily assess validity of model assumptions?
 - increase replicability?
-
-:::
 
 :::
 
@@ -154,9 +137,9 @@ During my academic work, research on reporting errors, the interpretation of non
 
 # Proposal
 
+::: {.lede}
 Information-rich, ready-made statistical visualizations
 
-:::{style="font-size: 20px;"}
 (minimal effort and maximum transparency)
 :::
 
@@ -164,68 +147,53 @@ Information-rich, ready-made statistical visualizations
 The proposal was to combine a visualisation and its statistical summary in one artefact. Ready-made functions could reduce repetitive work while keeping the data and the reported result close together.
 :::
 
-## A visualization with statistical summary {.smaller .nostretch}
+## A visualization with statistical summary
 
-![](media/datasaurus.gif){height="422" style="max-width: 100%;" fig-alt="Animated scatterplots change shape while their means, standard deviations, and correlation remain nearly identical, showing why summary statistics alone can mislead."}
-
-:::{style="background-color: #FDE7BB; padding: 20px; border-radius: 25px; text-align: center;"}
-
-💡 **Visualizations** reveal problems not discernible from **model summaries**!
-
+::: {.picture}
+![](media/datasaurus.gif){width="100%" fig-alt="Animated scatterplots change shape while their means, standard deviations, and correlation remain nearly identical, showing why summary statistics alone can mislead."}
 :::
 
-:::footer
-[(Matejka & Fitzmaurice, *Autodesk Research*,2017)](https://www.autodeskresearch.com/publications/samestats)
+::: {.caption}
+**Visualizations** reveal problems not discernible from **model summaries**!
+:::
+
+::: footer
+[(Matejka & Fitzmaurice, *Autodesk Research*, 2017)](https://www.autodeskresearch.com/publications/samestats)
 :::
 
 ::: {.notes}
 The Datasaurus examples have very different shapes despite similar summary statistics. A dinosaur, a circle, and other patterns can share nearly the same means, standard deviations, and correlation. Plotting the observations reveals structure those summaries leave out.
 :::
 
-## Ready-made plots with one-line syntax {.smaller}
+## Ready-made plots with one-line syntax
 
-::::: columns
+:::::: {.columns}
 
-::: {.column width="40%"}
+::::: {.column width="50%"}
 
-<br>
+::: {.picture}
+![](media/ggbooks.webp){height="380" fig-alt="Covers of The Grammar of Graphics by Leland Wilkinson and ggplot2: Elegant Graphics for Data Analysis by Hadley Wickham."}
+:::
 
-:::{style="background-color: #FFDCA9; padding: 20px; border-radius: 25px; text-align: center;"}
-
+::: {.caption}
 The **grammar of graphics** framework can prepare **any** visualization! But building plots from scratch can be time-consuming.
-
-:::
-
-:::
-
-::: {.column width="60%"}
-
-![](media/ggbooks.webp){.relative fig-align="center" width="500" height="300" fig-alt="Covers of The Grammar of Graphics by Leland Wilkinson and ggplot2: Elegant Graphics for Data Analysis by Hadley Wickham."}
 :::
 
 :::::
 
-::::: columns
+::::: {.column width="50%"}
 
-::: {.column width="40%"}
-
-![](media/cat_trademill.gif){.relative fig-align="center" width="350" fig-alt="A cat on a treadmill reaches for food labeled the plot I want, illustrating the effort of building plots manually."}
-
+::: {.picture}
+![](media/cat_trademill.gif){height="380" fig-alt="A cat on a treadmill reaches for food labeled the plot I want, illustrating the effort of building plots manually."}
 :::
 
-::: {.column width="60%"}
-
-<br>
-
-:::{style="background-color: #FDE7BB; padding: 20px; border-radius: 25px; text-align: center;"}
-
-💡 Using **ready-made plots** lowers the effort needed for visualizing data!
-
-:::
-
+::: {.caption}
+Using **ready-made plots** lowers the effort needed for visualizing data!
 :::
 
 :::::
+
+::::::
 
 ::: {.notes}
 The grammar of graphics offers flexibility, but building the same combination of layers and annotations repeatedly takes work. Ready-made plots address that recurring work. They aim to make a useful first visualisation easier to produce, while still allowing later customisation.
@@ -233,9 +201,9 @@ The grammar of graphics offers flexibility, but building the same combination of
 
 # Action Plan
 
+::: {.lede}
 `{ggstatsplot}` was born!
 
-:::{style="font-size: 20px;"}
 (open-sourced on [GitHub](https://github.com/IndrajeetPatil/ggstatsplot) in 2017; still actively developed)
 :::
 
@@ -243,13 +211,34 @@ The grammar of graphics offers flexibility, but building the same combination of
 That idea became ggstatsplot, published openly on GitHub in 2017. The project developed through practical use, feedback, and contributions from the community.
 :::
 
-## Example function {.smaller}
+## Example function {.split}
 
+::: {.lede}
 E.g., for hypothesis about differences *between* groups
+:::
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='65%'}
+[Information-rich defaults]{.label}
+
+- raw data + distributions
+- descriptive statistics
+- inferential statistics
+- effect size + uncertainty
+- pairwise comparisons
+- Bayesian hypothesis-testing
+- Bayesian estimation
+
+::: {.pills}
+- Parametric
+- Non-parametric
+- Robust
+- Bayesian
+:::
+
+::::
+
+::: {.stage}
 
 ```{.r}
 ggbetweenstats(iris, Species, Sepal.Length)
@@ -268,43 +257,17 @@ ggbetweenstats(iris, Species, Sepal.Length)
 
 :::
 
-::: {.column width='35%'}
-
-:::{.callout-important collapse=false appearance='default' icon=true}
-## 
-
-**Information-rich defaults**
-
--  raw data + distributions 
--  descriptive statistics
--  inferential statistics
--  effect size + uncertainty
--  pairwise comparisons
--  Bayesian hypothesis-testing 
--  Bayesian estimation
-
-**Statistical approaches available**
-
--  parametric 
--  non-parametric 
--  robust 
--  Bayesian
-
-:::
-
-:::
-
-::::
-
 ::: {.notes}
 The between-groups example compares sepal length across iris species. One call combines distribution shapes, box plots, individual observations, and statistical annotations. The package offers several statistical approaches, so the choice of method still needs to fit the data and the question.
 :::
 
-## And there is more! {.smaller .nostretch}
+## And there is more!
 
-![](media/collage.webp){height="575" style="max-width: 100%;" fig-alt="Examples of ggstatsplot output: stacked bars, regression coefficients, correlation matrix, histogram, grouped pie charts, and a scatterplot with marginal distributions."}
+::: {.picture}
+![](media/collage.webp){height="520" fig-alt="Examples of ggstatsplot output: stacked bars, regression coefficients, correlation matrix, histogram, grouped pie charts, and a scatterplot with marginal distributions."}
+:::
 
-:::footer
+::: footer
 [Appendix](https://www.indrapatil.com/intro-to-ggstatsplot/#/examples-of-other-functions) provides more details.
 :::
 
@@ -314,114 +277,71 @@ The gallery shows that the same idea extends to several kinds of analysis: distr
 
 # Promised Land
 
+::: {.lede}
 Does it deliver?
+:::
 
 ::: {.notes}
 The next question is whether that design helps in practice. We can look at how the combined output supports reporting and inspection of the underlying data.
 :::
 
-## Show, don't tell {.smaller}
+## Show, don't tell
 
-:::: {.columns}
+:::::: {.columns}
 
-::: {.column width='50%'}
+::::: {.column width='50%'}
 
-**Without `{ggstatsplot}`**
+[Without `{ggstatsplot}`]{.label}
 
-:::{style="font-size: 23px; text-align: justify; text-justify: inter-word;"}
-
+::: {.prose}
 Pearson's correlation test revealed that, across 142 participants, variable `x` was negatively correlated with variable
 `y`: $t(140)=-0.76, p=0.446$. The effect size $(r=-0.06, 95\% CI [-0.23,0.10])$ was small, as per Cohen’s (1988)
 conventions. The Bayes Factor for the same analysis revealed that the data were `r round(exp(1.76), 2)` times more
 probable under the null hypothesis as compared to the alternative hypothesis. This can be considered moderate evidence
 (Jeffreys, 1961) in favor of the null hypothesis (absence of any correlation between `x` and `y`).
-
 :::
 
+:::::
+
+::::: {.column width='50%'}
+
+[With `{ggstatsplot}`]{.label}
+
+::: {.picture}
+![](media/after_ggstats.webp){height="440" fig-alt="Datasaurus scatterplot with marginal histograms, a fitted line, uncertainty band, and statistical annotations; the dinosaur shape reveals structure despite a near-zero correlation."}
 :::
 
-::: {.column width='50%'}
-
-**With `{ggstatsplot}`**
-
-![](media/after_ggstats.webp){.relative fig-align="center" fig-alt="Datasaurus scatterplot with marginal histograms, a fitted line, uncertainty band, and statistical annotations; the dinosaur shape reveals structure despite a near-zero correlation."}
-
+::: {.caption}
+**No need to worry** about reporting or interpretation errors!
 :::
 
-::::
+:::::
 
-:::{style="background-color: #FDE7BB; padding: 15px; border-radius: 25px; text-align: center;"}
-
-✅ No need to worry about reporting or interpretation errors!
-
-:::
+::::::
 
 ::: {.notes}
 A paragraph of statistics takes care to assemble and can hide the shape of the data. In the paired example, the plot immediately reveals a dinosaur-shaped pattern. Keeping the observations beside the analysis makes it easier to question what the summary alone appears to say.
 :::
 
-## Thoughtful Defaults {.smaller}
-
-:::: {.columns}
-
-::: {.column width='40%'}
-
-:::{.callout-note collapse=false appearance='default' icon=true}
-
-## Data Visualization
-
-![](media/dataviz.webp){.relative fig-align="center" height="400" fig-alt="Covers of visualization references by Stephen Few, Edward Tufte, William Cleveland, and Claus Wilke that inform the plotting defaults."}
-
-:::
-
-:::
-
-::: {.column width='60%'}
-
-:::{.callout-note collapse=false appearance='default' icon=true}
-
-## Statistical Reporting
-
-![](media/stats_reporting_format.webp){.relative fig-align="center" fig-alt="Annotated statistical reporting templates identify test statistics, significance, effect sizes, uncertainty intervals, sample sizes, Bayes factors, and priors."}
-
-:::{style="font-size: 15px; text-align: center;"}
-([Doorn et al., 2020](https://link.springer.com/article/10.3758/s13423-020-01798-5);
-[APA Manual](https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf))
-:::
-
-:::
-
-:::
-
-::::
-
-:::{style="background-color: #FDE7BB; padding: 15px; border-radius: 25px; text-align: center;"}
-
-✅ Follows best practices in data visualization and statistical reporting!
-
-:::
-
-::: {.notes}
-The defaults draw on guidance for both visualisation and statistical reporting. The aim is to make useful information available together: the data, the estimate, uncertainty, and the test result. An analyst still needs to decide which information is appropriate for the intended audience.
-:::
-
 # Impact
 
+::: {.lede}
 *I can haz users?!*
+:::
 
 ::: {.notes}
 The impact section looks at how the project has been used and recognised. Downloads, citations, and community activity provide different views of that reach.
 :::
 
-## User Love {.smaller}
+## User Love
 
-:::: {.columns}
+:::::: {.columns}
 
-::: {.column width='50%'}
+::::: {.column width='50%'}
 
-:::{.callout-tip collapse=false appearance='default' icon=true}
-
-## Total downloads > **820K** (95th percentile)
+::: {.figure-stat}
+**> 820K** total downloads (95th percentile)
+:::
 
 ```{r}
 #| label: "cran_downloads"
@@ -443,43 +363,43 @@ p_downloads <- plot(
 #| echo: false
 #| eval: true
 #| include: true
-p_downloads + 
-  ggplot2::labs(subtitle = NULL) + 
-  ggplot2::theme_minimal(base_size = 24)
+#| fig-width: 7
+#| fig-height: 4
+p_downloads +
+  ggplot2::labs(subtitle = NULL, x = NULL, y = "Daily downloads") +
+  ggplot2::theme_minimal(base_size = 16) +
+  ggplot2::theme(strip.text = ggplot2::element_blank())
 ```
 
-:::{style="background-color: #FFDCA9; padding: 10px; border-radius: 25px; text-align: center; font-size:20px;"}
-Second most starred `{ggplot2}`-extension!
+::: {.picture}
+![](media/ggstats-stars.webp){width="450" fig-alt="GitHub repository card for ggstatsplot showing 2.2 thousand stars and 198 forks."}
 :::
 
-![](media/ggstats-stars.webp){.relative fig-align="center" width="300" fig-alt="GitHub repository card for ggstatsplot showing 2.2 thousand stars and 198 forks."}
-
+::: {.caption}
+**Second most starred** `{ggplot2}`-extension!
 :::
 
+:::::
+
+::::: {.column width='50%'}
+
+::: {.figure-stat}
+**> 1700** total citations from publications across a wide range of fields: biology, medicine, psychology, economics, etc.
 :::
 
-::: {.column width='50%'}
+::: {.picture}
+![](media/ggstats-paper.webp){height="370" fig-alt="First page of the Journal of Open Source Software article Visualizations with statistical details: The ggstatsplot approach by Indrajeet Patil."}
+:::
 
-:::{.callout-tip collapse=false appearance='default' icon=true}
-
-## Total citations > **1700**
-
-From publications across a wide range of fields: <br>
-biology, medicine, psychology, economics, etc.
-
-![](media/ggstats-paper.webp){.relative fig-align="center" fig-alt="First page of the Journal of Open Source Software article Visualizations with statistical details: The ggstatsplot approach by Indrajeet Patil."}
-
-:::{style="background-color: #FFDCA9; padding: 10px; border-radius: 25px; text-align: center; font-size:20px;"}
+::: {.caption}
 **[Improving Psychological Science Award](https://improvingpsych.org/mission/awards/)** (2020)
 :::
 
-:::
+:::::
 
-:::
+::::::
 
-::::
-
-:::footer
+::: footer
 Sources (December 2026): [cranlogs](https://cranlogs.r-pkg.org/downloads/total/2018-04-03:2026-12-24/ggstatsplot), [packageRank](https://cran.r-project.org/package=packageRank), [GitHub](https://github.com/IndrajeetPatil/ggstatsplot), and [OpenAlex](https://api.openalex.org/works/doi:10.21105/joss.03167)
 :::
 
@@ -489,15 +409,21 @@ The figures on this slide capture adoption through downloads, repository interes
 
 # Pleasant Side Effects
 
+::: {.lede}
 *Maybe the real treasure was the skills we acquired along the way!*
+:::
 
 ::: {.notes}
 Maintaining the package also changed how I worked. The next part of the story concerns architecture, collaboration, and the skills that grew around the project.
 :::
 
-## Software Architecture {.smaller}
+## Software Architecture {.split}
 
+::: {.lede}
 Breaking down the monolith: $20K_{(2017)} \rightarrow 1.7K_{(2026)}$ lines of code
+:::
+
+::: {.stage}
 
 ```{mermaid}
 %%| echo: false
@@ -529,16 +455,19 @@ flowchart LR
     statsExpressions --> bayestestR
     
     %% Styling using custom colours
-    style easystats fill:#EED3B1
+    style easystats fill:#0a0a0a,stroke:#2e2e2e,color:#a1a1a1
     
-    classDef main fill:#FCF596,stroke:#333,stroke-width:3px
-    classDef note fill:#ffffff,stroke:#333,stroke-width:1px,stroke-dasharray: 5 5
+    classDef default fill:#1f1f1f,stroke:#707070,color:#ededed
+    classDef main fill:#ededed,stroke:#ededed,color:#0a0a0a
+    classDef note fill:#000000,stroke:#707070,color:#a1a1a1,stroke-dasharray: 5 5
     
     class ggstatsplot main
     class note note
 ```
 
-:::footer
+:::
+
+::: footer
 2026 count: [`R/` directory at commit 97e2d48](https://github.com/IndrajeetPatil/ggstatsplot/tree/97e2d48841fa9d28b70341cd774a02bdfd389cdd/R), excluding comments and blank lines
 :::
 
@@ -546,19 +475,32 @@ flowchart LR
 The architectural diagram shows statistical computation separated from the plotting interface. Ggstatsplot uses statsExpressions, which in turn builds on specialised packages in the easystats ecosystem. That separation makes responsibilities clearer and gives each part a more focused testing and maintenance task.
 :::
 
+## Collaborative Solutions {.split}
 
-## Collaborative Solutions {.smaller}
-
+::: {.lede}
 While re-architecting `{ggstatsplot}`, I started contributing upstream.
+:::
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='50%'}
+- co-maintainer of `{ggsignif}`
+- contributor to `{WRS2}`, `{ggcorrplot}`
+- co-author of `{lintr}` (linter for R)
+- co-author of `{styler}` (code formatter)
 
-:::{.callout-note collapse=false appearance='default' icon=true}
+::::
 
-## As part of `{easystats}` core team
+::::: {.stage}
 
+::: {.picture}
+![](media/easystats_logo_wall.webp){height="310" fig-alt="Logos of the easystats packages, including insight, parameters, performance, effectsize, bayestestR, correlation, see, report, modelbased, and datawizard."}
+:::
+
+::: {.caption}
+As part of **`{easystats}` core team**
+:::
+
+::: {.grid}
 - leadership skills to steer the project
 - long-term vision for the project
 - API design
@@ -568,110 +510,100 @@ While re-architecting `{ggstatsplot}`, I started contributing upstream.
 - scouting for new talent
 - developer advocacy
 - community engagement
-
 :::
 
-:::
-
-::: {.column width='50%'}
-
-![](media/easystats_logo_wall.webp){.relative fig-align="center" fig-alt="Logos of the easystats packages, including insight, parameters, performance, effectsize, bayestestR, correlation, see, report, modelbased, and datawizard."}
-
-:::
-
-::::
-
-### Making it a habit
-
-:::: {.columns}
-
-::: {.column width='50%'}
-
-- co-maintainer of `{ggsignif}`
-- contributor to `{WRS2}`, `{ggcorrplot}`
-
-:::
-
-::: {.column width='50%'}
-
-- co-author of `{lintr}` (linter for R)
-- co-author of `{styler}` (code formatter)
-
-:::
-
-::::
+:::::
 
 ::: {.notes}
 Contributing to upstream packages became part of maintaining the project well. The examples include work in easystats and in plotting and development tools. A package's sustainability depends partly on the shared infrastructure beneath it, so upstream work benefits more than one repository.
 :::
 
-## Quality Assurance {.smaller}
+## Quality Assurance {.split}
 
-> "_The only way to go fast, is to go well._"<br>
->                             \- Robert C. Martin
+::: {.lede}
+Healthy and active code base, with CI checks (GitHub Actions)
+:::
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='50%'}
+> "The only way to go fast, is to go well."
 
-:::{.callout-note collapse=false appearance='default' icon=true}
+Robert C. Martin
 
-## CI Checks (GitHub Actions)
+::::
+
+:::::::: {.stage}
+
+:::::: {.columns}
+
+::::: {.column width='50%'}
 
 - Unit tests (random-order)
-- Code coverage (100%)
+- Visual regression tests (115 plot snapshots)
+- Code coverage (100% of lines and branches)
+- Examples and vignettes alone also reach 100%
 - Linting (0 lints)
 - Formatting (0 issues)
-- Documentation (website, no link rot, plenty examples)
+- Documentation (website, spelling, no link rot, plenty examples)
 - Pre-commit hooks (0 issues)
+- Security (CodeQL, pinned workflows)
+- Performance benchmarks before CRAN releases
 - Zero user-facing warnings
 - Portability (Linux, macOS, Windows)
 - Robustness (dependencies, language versions)
 - CRAN checks (0 notes, 0 warnings, 0 errors)
 
+:::::
+
+::::: {.column width='50%'}
+
+::: {.picture}
+![](media/ggstats-contributions.webp){width="100%" fig-alt="GitHub contribution chart for IndrajeetPatil, the top ggstatsplot contributor, showing 1,780 commits from 2018 through 2026."}
 :::
 
+::: {.picture}
+![](media/pr-qa.webp){width="100%" fig-alt="GitHub pull request status reporting that all 24 checks have passed."}
 :::
 
-::: {.column width='50%'}
+:::::
 
-:::{.callout-important collapse=false appearance='default' icon=true}
+::::::
 
-## Healthy and active code base
+::::::::
 
-![](media/ggstats-contributions.webp){.relative fig-align="center" fig-alt="GitHub contribution chart for IndrajeetPatil, the top ggstatsplot contributor, showing 1,780 commits from 2018 through 2026."}
-
-![](media/pr-qa.webp){.relative fig-align="center" fig-alt="GitHub pull request status reporting that all 24 checks have passed."}
-
-:::
-
-:::
-
-::::
-
-:::footer
-Source (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors)
+::: footer
+Sources (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors), [workflows and snapshots at commit 97e2d48](https://github.com/IndrajeetPatil/ggstatsplot/tree/97e2d48841fa9d28b70341cd774a02bdfd389cdd), and [Codecov](https://app.codecov.io/gh/IndrajeetPatil/ggstatsplot)
 :::
 
 ::: {.notes}
-Automated checks support that maintenance: tests, coverage, linting, formatting, link checks, and checks across platforms. The activity and check figures shown here are a record of that practice. Green checks provide useful feedback, while review remains necessary to decide whether a change is right.
+Automated checks support that maintenance: tests, plot snapshots, coverage, linting, formatting, link checks, security scanning, and checks across platforms. Benchmarks run before each CRAN release. The activity and check figures shown here are a record of that practice. Green checks provide useful feedback, while review remains necessary to decide whether a change is right.
 :::
 
-## Communication {.smaller .nostretch}
+## Communication {.split}
 
+::: {.lede}
 [Training material](https://www.indrapatil.com/presentations/) on best practices in software/package development to support community contributions keeping in mind the diverse backgrounds of contributors.
+:::
 
-![](media/presentations.webp){.relative fig-align="center" height="500" fig-alt="Four training decks cover preventive care, DRY development, naming, and snapshot testing for R packages."}
+:::: {.stage}
+
+::: {.picture}
+![](media/presentations.webp){width="100%" fig-alt="Four training decks cover preventive care, DRY development, naming, and snapshot testing for R packages."}
+:::
+
+::::
 
 ::: {.notes}
 Communication is another part of maintenance. The related presentations explain package care, reuse, naming, and testing for contributors with different backgrounds. Clear guidance lowers the effort needed to understand the project and make a useful contribution.
 :::
 
-## Biography (2017-) {.smaller}
+## Biography (2017-) {.split}
 
-:::{style="font-size: 20px;"}
+::: {.lede}
 (Or how developing `{ggstatsplot}` continues to help me grow as a software developer)
 :::
+
+::: {.stage}
 
 ```{mermaid}
 %%| label: "biography"
@@ -691,50 +623,53 @@ graph LR
     SoftSkills --> Leadership[Leadership]
     SoftSkills --> Communication[Communication]
 
-    %% Styling using colourblind-friendly palette
-    classDef mainNode fill:#FCF596,stroke:#000000,stroke-width:3px
-    classDef broardSkillNode fill:#D0E8C5,stroke:#333,stroke-width:1px
-    classDef skillNode fill:#ffffff,stroke:#333,stroke-width:1px,stroke-dasharray: 5 5
+    %% Styling using the deck's palette
+    classDef mainNode fill:#ededed,stroke:#ededed,color:#0a0a0a
+    classDef broadSkillNode fill:#10233d,stroke:#52a8ff,color:#ededed
+    classDef skillNode fill:#1f1f1f,stroke:#707070,color:#ededed
 
     class Project mainNode
-    class TechSkills,SoftSkills broardSkillNode
+    class TechSkills,SoftSkills broadSkillNode
     class CodeQuality,ArchDesign,TechDebt,Collab,Leadership,Communication skillNode
 ```
+
+:::
 
 ::: {.notes}
 The biography diagram has two branches. One concerns technical skills such as architecture and code quality; the other concerns collaboration and communication. Maintaining a shared project creates opportunities to practise both over a long period.
 :::
 
-# Conclusion
+# Conclusion {.closing}
 
-`{ggstatsplot}` offers an <span style="background-color:#D0E8C5;">intuitive interface</span> for creating detailed statistical visualizations, enabling users to adopt <span style="background-color:#FFE31A;">rigorous, reliable, and robust workflows for data exploration and reporting</span> across various academic and industrial disciplines. It is a well-maintained tool with <span style="background-color:#F0C1E1;">high-quality infrastructure</span> and <span style="background-color:#D4F6FF;">widespread adoption</span>.
+::: {.statement}
+`{ggstatsplot}` offers an **intuitive interface** for creating detailed statistical visualizations, enabling users to adopt **rigorous, reliable, and robust workflows for data exploration and reporting** across various academic and industrial disciplines. It is a well-maintained tool with **high-quality infrastructure** and **widespread adoption**.
+:::
 
 ::: {.notes}
 The central idea is to bring visual exploration and statistical reporting together through an interface that is practical to use. Maintaining that interface also requires engineering discipline and community work. The package is both a tool for analysis and an ongoing software project.
 :::
 
-# Thank You 😊
+# Thank You
 
+::: {.lede}
 Happy visualizing and reporting!
 
-<br>
-<br>
-
-::: {style="text-align: center; font-size: 0.7em;"}
-
 Learn more about me and my work on [my website](https://www.indrapatil.com/), and explore [other presentations](https://www.indrapatil.com/presentations/) if you liked this one.
-
 :::
 
 ::: {.notes}
 Thank you for listening. The links on this slide point to my website and other presentations.
 :::
 
-## Session information {.smaller}
+## Session information
+
+::: {.session}
 
 ```{r}
 sessioninfo::session_info(include_base = TRUE)
 ```
+
+:::
 
 ::: {.notes}
 This slide records the software environment used to render the examples. Package versions and platform details help another person understand the conditions of a result and investigate differences when reproducing it.
@@ -752,420 +687,328 @@ The appendix offers a closer look at individual plot types, grouped analyses, cu
 The function gallery starts with several common analytical situations. Each slide shows how the corresponding function brings a plot and a statistical summary together.
 :::
 
-## `ggwithinstats()` {.smaller}
+## `ggwithinstats()` {.split}
 
+::: {.lede}
 Hypothesis about group differences: repeated measures design
-
-:::: {.columns}
-
-::: {.column width='65%'}
-```{r}
-#| label: "ggwithinstats_1"
-#| fig-alt: "Repeated-measures comparison of wine taste scores across wine types, showing individual observations and statistical summaries."
-ggwithinstats(
-  data = WRS2::WineTasting,
-  x = Wine,
-  y = Taste
-)
-```
 :::
 
-::: {.column width='35%'}
-:::{.callout-important collapse=false appearance='default' icon=true}
-## 
+:::: {.context}
 
-✏️ **Defaults**
+- raw data + distributions
+- descriptive statistics
+- inferential statistics
+- effect size + uncertainty
+- pairwise comparisons
+- Bayesian hypothesis-testing
+- Bayesian estimation
 
--  raw data + distributions 
--  descriptive statistics
--  inferential statistics
--  effect size + uncertainty
--  pairwise comparisons
--  Bayesian hypothesis-testing 
--  Bayesian estimation
-
-**Statistical approaches available**
-
--  parametric 
--  non-parametric 
--  robust 
--  Bayesian
-
-:::
-
+::: {.pills}
+- Parametric
+- Non-parametric
+- Robust
+- Bayesian
 :::
 
 ::::
+
+::: {.stage}
+
+```{r}
+#| label: "ggwithinstats_1"
+#| fig-alt: "Repeated-measures comparison of wine taste scores across wine types, showing individual observations and statistical summaries."
+ggwithinstats(WRS2::WineTasting, Wine, Taste)
+```
+
+:::
 
 ::: {.notes}
 The within-subjects example compares wine ratings across conditions for repeated observations. Connecting the observations helps show individual trajectories, while the distribution and summary layers show the group pattern. The statistical method must account for that repeated-measures design.
 :::
 
-## `gghistostats()` {.smaller}
+## `gghistostats()` {.split}
 
+::: {.lede}
 Distribution of a numeric variable
+:::
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='65%'}
+- counts + proportion for bins
+- descriptive statistics
+- inferential statistics
+- effect size + uncertainty
+- pairwise comparisons
+- Bayesian hypothesis-testing
+- Bayesian estimation
+
+::: {.pills}
+- Parametric
+- Non-parametric
+- Robust
+- Bayesian
+:::
+
+::::
+
+::: {.stage}
 
 ```{r}
 #| label: "gghistostats_1"
 #| fig-alt: "Histogram of movie budgets, with descriptive and inferential statistics comparing the distribution with a reference value of 30."
-gghistostats(
-  data = movies_long,
-  x = budget,
-  test.value = 30 
-)
+gghistostats(movies_long, budget, test.value = 30)
 ```
-:::
-
-::: {.column width='35%'}
-:::{.callout-important collapse=false appearance='default' icon=true}
-## 
-
-✏️ **Defaults**
-
--  counts + proportion for bins
--  descriptive statistics
--  inferential statistics
--  effect size + uncertainty
--  pairwise comparisons
--  Bayesian hypothesis-testing 
--  Bayesian estimation
-
-**Statistical approaches available**
-
--  parametric 
--  non-parametric 
--  robust 
--  Bayesian
 
 :::
-
-:::
-
-::::
 
 ::: {.notes}
 The histogram example examines the distribution of movie budgets against a reference value of thirty. The plot shows the shape of the observations, while the annotations report the corresponding one-sample analysis. Different statistical approaches are available for this question.
 :::
 
-## `ggdotplotstats()` {.smaller}
+## `ggdotplotstats()` {.split}
 
+::: {.lede}
 Labeled numeric variable
+:::
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='65%'}
+- descriptive statistics
+- inferential statistics
+- effect size + uncertainty
+- pairwise comparisons
+- Bayesian hypothesis-testing
+- Bayesian estimation
+
+::: {.pills}
+- Parametric
+- Non-parametric
+- Robust
+- Bayesian
+:::
+
+::::
+
+::: {.stage}
 
 ```{r}
 #| label: "ggdotplotstats_1"
 #| fig-alt: "Movie budgets by genre, displayed as a labeled dot plot with statistical summaries and a reference value of 30."
-ggdotplotstats(
-  data = movies_long,
-  x = budget,
-  y = genre,
-  test.value = 30 
-)
+ggdotplotstats(movies_long, budget, genre, test.value = 30)
 ```
-:::
-
-::: {.column width='35%'}
-:::{.callout-important collapse=false appearance='default' icon=true}
-## 
-
-✏️ **Defaults**
-
--  descriptive statistics
--  inferential statistics
--  effect size + uncertainty
--  pairwise comparisons
--  Bayesian hypothesis-testing 
--  Bayesian estimation
-
-**Statistical approaches available**
-
--  parametric 
--  non-parametric 
--  robust 
--  Bayesian
 
 :::
-
-:::
-
-::::
 
 ::: {.notes}
 The dot-plot example displays movie budgets by genre and compares them with a reference value. Labels and intervals make the estimates easier to inspect. The visualisation keeps the numerical summary connected with the groups it describes.
 :::
 
-## `ggscatterstats()` {.smaller}
+## `ggscatterstats()` {.split}
 
+::: {.lede}
 Hypothesis about correlation: Two numeric variables
+:::
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='65%'}
+- joint distribution
+- marginal distribution
+- effect size + uncertainty
+- pairwise comparisons
+- Bayesian hypothesis-testing
+- Bayesian estimation
+
+::: {.pills}
+- Parametric
+- Non-parametric
+- Robust
+- Bayesian
+:::
+
+::::
+
+::: {.stage}
 
 ```{r}
 #| label: "ggscatterstats_1"
 #| fig-alt: "Scatterplot of movie budget against rating, with marginal distributions, a fitted relationship, and correlation statistics."
-ggscatterstats(
-  data = movies_long,
-  x = budget,
-  y = rating
-)
+ggscatterstats(movies_long, budget, rating)
 ```
-:::
-
-::: {.column width='35%'}
-:::{.callout-important collapse=false appearance='default' icon=true}
-## 
-
-✏️ **Defaults**
-
--  joint distribution
--  marginal distribution
--  effect size + uncertainty
--  pairwise comparisons
--  Bayesian hypothesis-testing 
--  Bayesian estimation
-
-**Statistical approaches available**
-
--  parametric 
--  non-parametric 
--  robust 
--  Bayesian
 
 :::
-
-:::
-
-::::
 
 ::: {.notes}
 The scatterplot example examines movie budget and rating. The central plot shows their joint pattern, while marginal distributions describe each variable separately. Correlation estimates and uncertainty supplement that picture rather than replace it.
 :::
 
-## `ggcorrmat()` {.smaller}
+## `ggcorrmat()` {.split}
 
+::: {.lede}
 Hypothesis about correlation: Multiple numeric variables
+:::
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='65%'}
+- inferential statistics
+- effect size + uncertainty
+- careful handling of `NA`s
+- partial correlations
+
+::: {.pills}
+- Parametric
+- Non-parametric
+- Robust
+- Bayesian
+:::
+
+::::
+
+::: {.stage}
 
 ```{r}
 #| label: "ggcorrmat_1"
 #| fig-alt: "Correlation matrix for numeric variables in the Star Wars dataset, using colour and labels to show the direction and strength of relationships."
 ggcorrmat(dplyr::starwars)
 ```
-:::
-
-::: {.column width='35%'}
-:::{.callout-important collapse=false appearance='default' icon=true}
-## 
-
-✏️ **Defaults**
-
--  inferential statistics
--  effect size + uncertainty
--  careful handling of `NA`s
--  partial correlations
-
-**Statistical approaches available**
-
--  parametric 
--  non-parametric 
--  robust 
--  Bayesian
 
 :::
-
-:::
-
-::::
 
 ::: {.notes}
 The correlation-matrix example compares the numeric variables in the Star Wars dataset. Colour indicates the direction and magnitude of association. The display provides an overview, while the analysis settings determine how missing observations and multiple comparisons are handled.
 :::
 
+## `ggpiestats()` {.split}
 
-## `ggpiestats()` {.smaller}
-
+::: {.lede}
 Hypothesis about composition of categorical variables
+:::
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='65%'}
+- descriptive statistics
+- inferential statistics
+- effect size + uncertainty
+- goodness-of-fit tests
+- Bayesian hypothesis-testing
+- Bayesian estimation
+
+
+::::
+
+::: {.stage}
 
 ```{r}
 #| label: "ggpiestats_1"
 #| fig-alt: "Pie charts comparing transmission categories across cylinder groups in the mtcars dataset, with proportions and association statistics."
-ggpiestats(
-  data = mtcars,
-  x = am,
-  y = cyl
-)
+ggpiestats(mtcars, am, cyl)
 ```
-:::
-
-::: {.column width='35%'}
-:::{.callout-important collapse=false appearance='default' icon=true}
-## 
-
-✏️ **Defaults**
-
--  descriptive statistics
--  inferential statistics
--  effect size + uncertainty
--  goodness-of-fit tests
--  Bayesian hypothesis-testing 
--  Bayesian estimation
 
 :::
-
-:::
-
-::::
 
 ::: {.notes}
 The pie-chart example compares transmission type and cylinder count in the cars dataset. Proportions and counts describe the categories, while the accompanying statistics address their association. The visual and analytical parts answer related but different questions.
 :::
 
-## `ggbarstats()` {.smaller}
+## `ggbarstats()` {.split}
 
+::: {.lede}
 Hypothesis about composition of categorical variables
+:::
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='65%'}
+- descriptive statistics
+- inferential statistics
+- effect size + uncertainty
+- goodness-of-fit tests
+- Bayesian hypothesis-testing
+- Bayesian estimation
+
+
+::::
+
+::: {.stage}
 
 ```{r}
 #| label: "ggbarstats_1"
 #| fig-alt: "Stacked bar chart comparing transmission categories across cylinder groups in mtcars, with counts, proportions, and association statistics."
-ggbarstats(
-  data = mtcars,
-  x = am,
-  y = cyl
-)
+ggbarstats(mtcars, am, cyl)
 ```
-:::
-
-::: {.column width='35%'}
-:::{.callout-important collapse=false appearance='default' icon=true}
-## 
-
-✏️ **Defaults**
-
--  descriptive statistics
--  inferential statistics
--  effect size + uncertainty
--  goodness-of-fit tests
--  Bayesian hypothesis-testing 
--  Bayesian estimation
 
 :::
-
-:::
-
-::::
 
 ::: {.notes}
 The stacked-bar version presents the same categorical relationship in another form. Aligned bars can make some proportion comparisons easier than separate pie slices. The choice of display should help the reader answer the comparison of interest.
 :::
 
-## `ggcoefstats()` {.smaller}
+## `ggcoefstats()` {.split}
 
+::: {.lede}
 Hypothesis about regression coefficients
-
-:::: {.columns}
-
-::: {.column width='65%'}
-
-```{r}
-#| label: "ggcoefstats_1"
-#| fig-alt: "Regression coefficient estimates and uncertainty intervals for a model of movie ratings by MPAA category."
-mod <- lm(
-  formula = rating ~ mpaa,
-  data = movies_long
-)
-
-ggcoefstats(mod)
-```
 :::
 
-::: {.column width='35%'}
-:::{.callout-important collapse=false appearance='default' icon=true}
-## 
+:::: {.context}
 
-✏️ **Defaults**
-
--  estimate + uncertainty
--  inferential statistics ($t$, $z$, $F$, $\chi^2$)
--  model fit indices (AIC + BIC)
+- estimate + uncertainty
+- inferential statistics ($t$, $z$, $F$, $\chi^2$)
+- model fit indices (AIC + BIC)
 
 Supports all regression models supported in [`{easystats}`](https://easystats.github.io/insight/reference/is_model_supported.html) ecosystem.
 
 Meta-analysis is also supported!
 
-:::
-
-:::
 
 ::::
+
+::: {.stage}
+
+```{r}
+#| label: "ggcoefstats_1"
+#| fig-alt: "Regression coefficient estimates and uncertainty intervals for a model of movie ratings by MPAA category."
+mod <- lm(rating ~ mpaa, movies_long)
+
+ggcoefstats(mod)
+```
+
+:::
 
 ::: {.notes}
 The coefficient plot summarises parameters from a fitted model. Points and intervals show estimates and uncertainty, with supporting model information alongside them. Support for different model classes makes the same visual approach available across a range of modelling situations.
 :::
 
-
 # *grouped\_* variants
 
+::: {.lede}
 Iterating over a grouping variable
+:::
 
 ::: {.notes}
 Grouped variants repeat an analysis across the levels of a grouping variable. They provide a convenient route from one plotting function to a collection of comparable plots without writing a separate loop for each case.
 :::
 
-## *grouped\_* functions {.smaller}
+## *grouped\_* functions {.split}
 
-:::: {.columns}
+:::: {.context}
 
-::: {.column width='60%'}
-```{r grouped_1}
-#| fig-alt: "Pie charts of cylinder counts in mtcars, separately for automatic and manual transmission groups, with proportions and statistical summaries."
-grouped_ggpiestats(
-  data = mtcars,
-  x = cyl,
-  grouping.var = am 
-)
-```
-:::
-
-::: {.column width='40%'}
-
-:::{.callout-tip collapse=false appearance='default' icon=true}
-
-## Available `grouped_` variants:
-
-- `grouped_ggbetweenstats()` 
-- `grouped_ggwithinstats()` 
-- `grouped_gghistostats()` 
-- `grouped_ggdotplotstats()` 
-- `grouped_ggscatterstats()` 
-- `grouped_ggcorrmat()` 
-- `grouped_ggpiestats()` 
+- `grouped_ggbetweenstats()`
+- `grouped_ggwithinstats()`
+- `grouped_gghistostats()`
+- `grouped_ggdotplotstats()`
+- `grouped_ggscatterstats()`
+- `grouped_ggcorrmat()`
+- `grouped_ggpiestats()`
 - `grouped_ggbarstats()`
 
-:::
-
-:::
-
 ::::
+
+::: {.stage}
+
+```{r grouped_1}
+#| fig-alt: "Pie charts of cylinder counts in mtcars, separately for automatic and manual transmission groups, with proportions and statistical summaries."
+grouped_ggpiestats(mtcars, cyl, grouping.var = am)
+```
+
+:::
 
 ::: {.notes}
 In this example, transmission type defines the subsets of the cars dataset. A pie chart is produced for each subset and the results are combined. The grouped functions follow the same general idea for other supported plot types.
@@ -1173,27 +1016,27 @@ In this example, transmission type defines the subsets of the cars dataset. A pi
 
 # Customizability
 
-"What if I don't like the default plots?" 🤔
+::: {.lede}
+"What if I don't like the default plots?"
+:::
 
 ::: {.notes}
 The defaults are starting choices, not a requirement to keep every visual and statistical element unchanged. Customisation lets the output fit the purpose of the analysis and its audience.
 :::
 
-## Modify the look 🎨 {.smaller}
+## Modify the look
 
-. . . 
+. . .
 
-:::: {.columns}
+:::: {.columns .compact .paired}
 
 ::: {.column width='50%'}
 
-By changing **theme** and **palette**
+[By changing **theme** and **palette**]{.label}
 
-```{.r code-line-numbers="5-6"}
+```{.r code-line-numbers="3-4"}
 ggbetweenstats(
-  data = movies_long,
-  x = mpaa,
-  y = rating,
+  movies_long, mpaa, rating,
   ggtheme = ggthemes::theme_economist(),
   palette = "wesanderson::Darjeeling2"
 )
@@ -1208,9 +1051,7 @@ ggbetweenstats(
 #| fig-alt: "Movie rating distributions by MPAA category, demonstrating a custom Economist theme and Darjeeling colour palette."
 #| echo: false
 ggbetweenstats(
-  data = movies_long,
-  x = mpaa,
-  y = rating,
+  movies_long, mpaa, rating,
   ggtheme = ggthemes::theme_economist(),
   palette = "wesanderson::Darjeeling2"
 )
@@ -1220,22 +1061,17 @@ ggbetweenstats(
 
 ::::
 
-. . . 
+. . .
 
-:::: {.columns}
+:::: {.columns .compact .paired}
 
 ::: {.column width='50%'}
 
-By using `{ggplot2}` functions
+[By using `{ggplot2}` functions]{.label}
 
-```{.r code-line-numbers="7"}
-ggbetweenstats(
-  data = mtcars,
-  x = am,
-  y = wt,
-  type = "bayes"
-) +
-  scale_y_continuous(sec.axis = dup_axis()) 
+```{.r code-line-numbers="2"}
+ggbetweenstats(mtcars, am, wt, type = "bayes") +
+  scale_y_continuous(sec.axis = dup_axis())
 ```
 
 :::
@@ -1246,12 +1082,7 @@ ggbetweenstats(
 #| label: "ggbetweenstats_5"
 #| fig-alt: "Car weight distributions by transmission type, demonstrating Bayesian statistics and a duplicated vertical axis."
 #| echo: false
-ggbetweenstats(
-  data = mtcars,
-  x = am,
-  y = wt,
-  type = "bayes"
-) +
+ggbetweenstats(mtcars, am, wt, type = "bayes") +
   scale_y_continuous(sec.axis = dup_axis())
 ```
 
@@ -1263,23 +1094,19 @@ ggbetweenstats(
 Themes and palettes can change the appearance, and the returned ggplot objects can be extended through familiar plotting operations. The examples show two ways to adapt the presentation without reconstructing the entire analysis pipeline.
 :::
 
+## Too much information
 
+. . .
 
-## Too much information 🙈 {.smaller}
+:::: {.columns .compact .paired}
 
-. . . 
+::: {.column width='50%'}
 
-:::: {.columns}
+[Get **only plots**]{.label}
 
-::: {.column width='40%'}
-
-Get **only plots**:
-
-```{.r code-line-numbers="5-10"}
+```{.r code-line-numbers="3-8"}
 ggbetweenstats(
-  data = iris,
-  x = Species,
-  y = Sepal.Length,
+  iris, Species, Sepal.Length,
   # turn off statistical analysis
   centrality.plotting = FALSE, 
   results.subtitle = FALSE, 
@@ -1291,16 +1118,14 @@ ggbetweenstats(
 
 :::
 
-::: {.column width='60%'}
+::: {.column width='50%'}
 
 ```{r}
 #| label: "ggbetweenstats_only_plot"
 #| fig-alt: "Iris sepal length distributions by species with raw points and violin and box plots; statistical annotations and pairwise comparisons are turned off."
 #| echo: false
 ggbetweenstats(
-  data = iris,
-  x = Species,
-  y = Sepal.Length,
+  iris, Species, Sepal.Length,
   # turn off statistical analysis
   centrality.plotting = FALSE, 
   results.subtitle = FALSE, 
@@ -1314,43 +1139,37 @@ ggbetweenstats(
 
 ::::
 
-. . . 
+. . .
 
-:::: {.columns}
+:::: {.columns .compact .paired}
 
-::: {.column width='40%'}
+::: {.column width='50%'}
 
-Get **only expressions**:
+[Get **only expressions**]{.label}
 
-```{.r code-line-numbers="4,6,10"}
-stats_expr <- ggpiestats(
-  Titanic_full, Survived, Sex,
-) %>% 
+```{.r code-line-numbers="2,4,7"}
+stats_expr <- ggpiestats(Titanic_full, Survived, Sex) %>%
   extract_subtitle()
 
 suppressWarnings(print(ggiraphExtra::ggSpine(
-  data = Titanic_full,
-  aes(x = Sex, fill = Survived)
+  Titanic_full, aes(Sex, fill = Survived)
 ) +
   labs(subtitle = stats_expr)))
 ```
 
 :::
 
-::: {.column width='60%'}
+::: {.column width='50%'}
 
 ```{r}
 #| label: "ggpiestats_only_plot"
 #| fig-alt: "Mosaic-style plot of Titanic survival by sex, with a statistical expression extracted from ggpiestats used as the subtitle."
 #| echo: false
-stats_expr <- ggpiestats(
-  Titanic_full, Survived, Sex,
-) %>% 
+stats_expr <- ggpiestats(Titanic_full, Survived, Sex) %>%
   extract_subtitle()
 
 suppressWarnings(print(ggiraphExtra::ggSpine(
-  data = Titanic_full,
-  aes(x = Sex, fill = Survived)
+  Titanic_full, aes(Sex, fill = Survived)
 ) +
   labs(subtitle = stats_expr)))
 ```
@@ -1363,98 +1182,64 @@ suppressWarnings(print(ggiraphExtra::ggSpine(
 Sometimes the default output contains more information than the figure needs. Statistical annotations and comparison displays can be reduced or turned off. An extracted summary can also be reused in another visualisation when that better serves the intended explanation.
 :::
 
-# `{ggstatsplot}`: Details about statistical reporting 
+# `{ggstatsplot}`: Details about statistical reporting
 
 ::: {.notes}
 The next section looks more closely at the statistical approaches behind these displays. A consistent interface makes them easier to compare, but it does not make the approaches interchangeable for every question.
 :::
 
-## Supports different statistical approaches {.smaller}
+## Supports different statistical approaches
 
-:::{.callout-note collapse=false appearance='default' icon=true}
-## 
-
-| Functions                            | Description                                       | Parametric | Non-parametric | Robust | Bayesian |
-| :----------------------------------- | :------------------------------------------------ | :--------- | :------------- | :----- | :------- |
-| `ggbetweenstats()`                   | Between group comparisons                         | ✅         | ✅             | ✅     | ✅       |
-| `ggwithinstats()`                    | Within group comparisons                          | ✅         | ✅             | ✅     | ✅       |
-| `gghistostats()`, `ggdotplotstats()` | Distribution of a numeric variable                | ✅         | ✅             | ✅     | ✅       |
-| `ggcorrmat()`                        | Correlation matrix                                | ✅         | ✅             | ✅     | ✅       |
-| `ggscatterstats()`                   | Correlation between two variables                 | ✅         | ✅             | ✅     | ✅       |
-| `ggpiestats()`, `ggbarstats()`       | Association between categorical variables         | ✅         | `NA`           | `NA`   | ✅       |
-| `ggpiestats()`, `ggbarstats()`       | Equal proportions for categorical variable levels | ✅         | `NA`           | `NA`   | ✅       |
-| `ggcoefstats()`                      | Regression modeling                               | ✅         | ✅             | ✅     | ✅       |
-| `ggcoefstats()`                      | Random-effects meta-analysis                      | ✅         | `NA`           | ✅     | ✅       |
-
-:::
+| Functions | Description | Parametric | Non-parametric | Robust | Bayesian |
+| :-------- | :----------------- | :--- | :---- | :--- | :--- |
+| `ggbetweenstats()` | Between group comparisons | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
+| `ggwithinstats()` | Within group comparisons | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
+| `gghistostats()`, `ggdotplotstats()` | Distribution of a numeric variable | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
+| `ggcorrmat()` | Correlation matrix | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
+| `ggscatterstats()` | Correlation between two variables | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
+| `ggpiestats()`, `ggbarstats()` | Association between categorical variables | []{.icon .icon-check role="img" aria-label="Yes"} | NA | NA | []{.icon .icon-check role="img" aria-label="Yes"} |
+| `ggpiestats()`, `ggbarstats()` | Equal proportions for categorical variable levels | []{.icon .icon-check role="img" aria-label="Yes"} | NA | NA | []{.icon .icon-check role="img" aria-label="Yes"} |
+| `ggcoefstats()` | Regression modeling | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
+| `ggcoefstats()` | Random-effects meta-analysis | []{.icon .icon-check role="img" aria-label="Yes"} | NA | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
 
 ::: {.notes}
 The compatibility table shows where parametric, non-parametric, robust, and Bayesian approaches are available. Some combinations do not apply to a particular kind of outcome or analysis. Use the table to understand the available choices before choosing a method.
 :::
 
-## Toggling statistical approaches 🔀 {.smaller}
+## Toggling statistical approaches
 
 :::: {.columns}
 
 ::: {.column width='50%'}
 
-**Parametric**
+[Parametric]{.label}
 
-```{.r code-line-numbers="6,14,22"}
+```{.r}
 # anova
-ggbetweenstats(
-  data = mtcars,
-  x = cyl,
-  y = wt,
-  type = "p" 
-)
+ggbetweenstats(mtcars, cyl, wt, type = "p")
 
 # correlation analysis
-ggscatterstats(
-  data = mtcars,
-  x = wt,
-  y = mpg,
-  type = "p" 
-)
+ggscatterstats(mtcars, wt, mpg, type = "p")
 
 # t-test
-gghistostats(
-  data = mtcars,
-  x = wt,
-  test.value = 2,
-  type = "p" 
-)
+gghistostats(mtcars, wt, test.value = 2, type = "p")
 ```
+
 :::
 
 ::: {.column width='50%'}
 
-**Non-parametric**
+[Non-parametric]{.label}
 
-```{.r code-line-numbers="6,14,22"}
+```{.r}
 # anova
-ggbetweenstats(
-  data = mtcars,
-  x = cyl,
-  y = wt,
-  type = "np" 
-)
+ggbetweenstats(mtcars, cyl, wt, type = "np")
 
 # correlation analysis
-ggscatterstats(
-  data = mtcars,
-  x = wt,
-  y = mpg,
-  type = "np" 
-)
+ggscatterstats(mtcars, wt, mpg, type = "np")
 
 # t-test
-gghistostats(
-  data = mtcars,
-  x = wt,
-  test.value = 2,
-  type = "np" 
-)
+gghistostats(mtcars, wt, test.value = 2, type = "np")
 ```
 
 :::
@@ -1465,64 +1250,65 @@ gghistostats(
 The type argument selects a statistical approach in the examples. This reduces the amount of interface syntax an analyst needs to learn when comparing methods. The analytical assumptions and interpretation still need separate attention.
 :::
 
+## Alternative: Pure Pain
 
-## Alternative: Pure Pain {.smaller}
+:::::: {.columns}
 
-:::: {.columns}
+::::: {.column width='50%'}
 
-::: {.column width='50%'}
-
-:::{.callout-caution collapse=false appearance='default' icon=true}
-
-## Hunting for packages
-
-📦 for inferential statistics (`{stats}`) <br>
-📦 computing effect size + CIs (`{effectsize}`) <br> 
-📦 for descriptive statistics (`{skimr}`) <br> 
-📦 pairwise comparisons (`{multcomp}`) <br>
-📦 Bayesian hypothesis testing (`{BayesFactor}`) <br> 
-📦 Bayesian estimation (`{bayestestR}`) <br> 
-📦 ... <br> 
-
-![](media/packages.gif){.relative fig-align="center" width="350" height="250" fig-alt="A worker struggles with many packages on a loading platform, illustrating the burden of coordinating many statistical packages."}
-
+::: {.picture}
+![](media/packages.gif){height="230" fig-alt="A worker struggles with many packages on a loading platform, illustrating the burden of coordinating many statistical packages."}
 :::
 
+::: {.caption}
+**Hunting for packages**
 :::
 
-::: {.column width='50%'}
+- for inferential statistics (`{stats}`)
+- computing effect size + CIs (`{effectsize}`)
+- for descriptive statistics (`{skimr}`)
+- pairwise comparisons (`{multcomp}`)
+- Bayesian hypothesis testing (`{BayesFactor}`)
+- Bayesian estimation (`{bayestestR}`)
+- ...
 
-:::{.callout-caution collapse=false appearance='default' icon=true}
+:::::
 
-## Inconsistent APIs
+::::: {.column width='50%'}
 
-🤔 accepts data frame, vector, matrix? <br>
-🤔 long/wide format data? <br> 
-🤔 works with `NA`s? <br>
-🤔 returns data frame, vector, matrix? <br>
-🤔 works with tibbles? <br> 
-🤔 has all necessary details? <br> 
-🤔 ... <br>
-
-![](media/monkey.gif){.relative fig-align="center" width="350" height="250" fig-alt="A monkey uses a laptop, humorously illustrating the frustration of doing repetitive analysis manually."}
-
+::: {.picture}
+![](media/monkey.gif){height="230" fig-alt="A monkey uses a laptop, humorously illustrating the frustration of doing repetitive analysis manually."}
 :::
 
+::: {.caption}
+**Inconsistent APIs**
 :::
 
-::::
+- accepts data frame, vector, matrix?
+- long/wide format data?
+- works with `NA`s?
+- returns data frame, vector, matrix?
+- works with tibbles?
+- has all necessary details?
+- ...
+
+:::::
+
+::::::
 
 ::: {.notes}
 Without a shared interface, an analysis may require several packages with different input formats, return values, and missing-data conventions. Ggstatsplot aims to reduce that interface friction while relying on specialised tools for the underlying work.
 :::
 
-## Benefits in details {.smaller}
+## Benefits in details {.split}
 
+::: {.lede}
 `{ggstatsplot}` combines data visualization and statistical analysis in a single step.
 
 It...
+:::
 
-:::{style="background-color: #FFDCA9; padding: 20px; border-radius: 25px;"}
+:::: {.stage .steps .large}
 
 ::: {.fragment .highlight-current-blue}
 - provides ready-made plots with information-rich defaults
@@ -1537,7 +1323,7 @@ It...
 :::
 
 ::: {.fragment .highlight-current-blue}
-- helps evaluate statistical analysis in the context of the underlying data 
+- helps evaluate statistical analysis in the context of the underlying data
 :::
 
 ::: {.fragment .highlight-current-blue}
@@ -1545,56 +1331,52 @@ It...
 :::
 
 ::: {.fragment .highlight-current-blue}
-- provides an easy way to evaluate *absence* of an effect using Bayesian framework 
+- provides an easy way to evaluate *absence* of an effect using Bayesian framework
 :::
 
 ::: {.fragment .highlight-current-blue}
 - extremely beginner-friendly
 :::
 
-:::
+::::
 
 ::: {.notes}
 The benefits include ready-made plots, less manual transcription, and clearer presentation of effect sizes and uncertainty. They support inspection and reporting; they do not establish that a chosen model is scientifically appropriate. That judgement remains with the analyst.
 :::
 
-## Simplified data analysis workflow {.smaller .nostretch}
+## Simplified data analysis workflow
 
-![](media/ds_workflow.webp){height="330" style="max-width: 100%;" fig-alt="Data analysis proceeds from import and tidying into an iterative cycle of transformation, visualization, and modeling, followed by communication."}
+::: {.picture}
+![](media/ds_workflow.webp){width="100%" fig-alt="Data analysis proceeds from import and tidying into an iterative cycle of transformation, visualization, and modeling, followed by communication."}
+:::
+
+::: {.caption}
+**Quick insight** into data by combining visualization and modeling!
+:::
 
 ::: footer
 [(Grolemund & Wickham, *R for Data Science*, 2017)](https://r4ds.had.co.nz/)
-:::
-
-<br>
-
-:::{style="background-color: #FDE7BB; padding: 20px; border-radius: 25px; text-align: center;"}
-
-✅ Quick insight into data by combining visualization and modeling!
-
 :::
 
 ::: {.notes}
 The data-science workflow moves between transformation, visualisation, and modelling before communication. Bringing a plot and its analysis together can shorten that feedback loop, making it easier to notice patterns and revise the next analytical step.
 :::
 
-## Community Involvement {.smaller}
+## Community Involvement {.split}
+
+::: {.stage .large}
 
 - 15 contributors (including bots)
-
 - 7 reverse dependencies
-
 - Widely covered in [YouTube videos](https://www.youtube.com/results?search_query=ggstatsplot) and [social media posts](https://x.com/search?q=ggstatsplot&src=typed_query)
-
 - Most tagged questions answered on [StackOverflow](https://stackoverflow.com/questions/tagged/ggstatsplot)
-
 - Hundreds of unique visitors every fortnight on [GitHub repo](https://github.com/IndrajeetPatil/ggstatsplot/)
-
 - Usage in a wide [range of fields](https://scholar.google.com/scholar?hl=en&scisbd=1&as_sdt=0%2C22&q=ggstatsplot&btnG=): psychology, biology, medicine, economics, etc.
-
 - Usage in data science training programs
 
-:::footer
+:::
+
+::: footer
 Sources (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors) and [CRAN reverse dependencies](https://cran.r-project.org/package=ggstatsplot)
 :::
 
@@ -1602,24 +1384,22 @@ Sources (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil
 Community participation includes code contributions, downstream packages, tutorials, and questions from users. The counts shown here are a snapshot of that activity. The broader point is that a package develops through the work and experience of people beyond its original author.
 :::
 
-## A grain of salt {.smaller}
+## A grain of salt {.split}
 
-### The "Golem of Prague" problem
-
-:::: {.columns}
-
-::: {.column width='40%'}
-
-<br><br>
-
-:::{style="background-color: #FDE7BB; padding: 20px; border-radius: 25px; text-align: center;"}
-❌  Promotes mindless application of statistical tests.
+::: {.lede}
+The "Golem of Prague" problem
 :::
 
-:::
+:::: {.context}
 
-::: {.column width='60%'}
-![](media/golem-problem.webp){.relative fig-align="center" fig-alt="Richard McElreath’s Statistical Rethinking book beside an illustration of the Golem of Prague, warning that tools execute instructions without understanding intent."}
+> Promotes mindless application of statistical tests.
+
+::::
+
+:::: {.stage}
+
+::: {.picture}
+![](media/golem-problem.webp){width="100%" fig-alt="Richard McElreath’s Statistical Rethinking book beside an illustration of the Golem of Prague, warning that tools execute instructions without understanding intent."}
 :::
 
 ::::

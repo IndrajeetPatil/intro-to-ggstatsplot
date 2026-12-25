@@ -11,15 +11,21 @@ the build.
 - **Single-file deck.** All slides live in `index.qmd`; do not split it.
 - **Design specification.** The visual design follows [DESIGN.md](DESIGN.md).
   Respect it when creating or modifying slides, components, styling, colours,
-  and typography. Restyle through `style.css`. Inline `style` backgrounds on
-  fenced divs reuse colours already defined in `DESIGN.md` and `index.qmd`; do
-  not invent new ones. New widgets follow the naming patterns already in
+  and typography. Restyle through classes in `style.css`, not inline
+  `style` attributes, and reuse the colours defined in `DESIGN.md`; do not
+  invent new ones. New widgets follow the naming patterns already in
   `style.css`.
-- **Scroll-view image sizing.** Slides with top-level images that otherwise
-  collapse in native `?view=scroll` use `.nostretch` and an explicit image
-  `height`. Check image visibility in both views when editing them.
+- **Existing visuals.** A restyle leaves the files in `media/` and the plots as
+  they are, and adds no new artwork, unless the owner asks for it. Mermaid
+  diagrams use the palette in `DESIGN.md`.
+- **Image sizing.** Automatic stretching is off (`auto-stretch: false`), so
+  every image sits in a `.picture` div with an explicit `height` or `width`. Check
+  image visibility in both the slide view and native `?view=scroll` when
+  editing them.
 - **Sources.** Every factual claim has a source citation at the bottom of its
-  slide in a small-font centred div. Keep this pattern.
+  own slide: a `::: footer` line, or numbered footnotes (`^[...]`) when several
+  claims need separate sources. Never set `reference-location: document`, which
+  moves footnotes to a slide at the end.
 - **Spelling and punctuation.** Use British spelling in prose (colour, licence,
   catalogue, artefact) and the Oxford comma in lists of three or more. Leave
   code, identifiers, file names, URLs, quotations, and proper names (`license`
@@ -39,6 +45,9 @@ the build.
   executed examples, and the existing execution settings: R chunks produce the
   plots and usage statistics. Declare every package a chunk uses in
   `DESCRIPTION`; `just install` and CI install R dependencies from it.
+- **Example calls.** Pass `data`, `x`, and `y` by position and name every other
+  argument, on one line when it fits. The displayed code and the chunk that
+  draws the plot stay identical.
 - **Discoverability files.** Update `meta-tags.html` when the title,
   description, or social card changes. Keep `llms-full.txt` in sync with the
   deck's content in the same change, without asking: add, rewrite, or remove

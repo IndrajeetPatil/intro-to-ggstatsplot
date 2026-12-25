@@ -22,11 +22,15 @@ just preview
 
 ## Acknowledgements
 
-The visual design follows the specification in [DESIGN.md](DESIGN.md). Third-party images, book covers, and illustrations in the `media/` folder remain the property of their respective owners and are included for educational illustration and commentary.
+The visual design is inspired by the dark theme of Vercel's [Next.js on Vercel](https://vercel.com/frameworks/nextjs) page, and its specification is in [DESIGN.md](DESIGN.md). This project is not affiliated with or endorsed by Vercel.
+
+Text is set in [Geist](https://vercel.com/font), used under the [SIL Open Font License 1.1](media/fonts/OFL.txt).
+
+Third-party images, book covers, and illustrations in the `media/` folder remain the property of their respective owners and are included for educational illustration and commentary.
 
 ## Licence
 
-Although the current repository is published under [CC0 1.0 Universal (CC0 1.0)](LICENSE), this licence **does not** cover third-party images in the `media/` folder. If you use them, follow the attribution policy stated by their respective sources.
+Although the current repository is published under [CC0 1.0 Universal (CC0 1.0)](LICENSE), this licence **does not** cover the Geist fonts or third-party images in the `media/` folder. If you use the images, follow the attribution policy stated by their respective sources.
 
 ## Feedback
 

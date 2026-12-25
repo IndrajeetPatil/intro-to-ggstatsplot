@@ -22,6 +22,13 @@ This text file gives search engines, answer engines, and agentic assistants a co
 - 15 GitHub contributors, including bots, and 7 CRAN reverse dependencies
 - About 1,700 lines of R code, excluding comments and blank lines
 
+## Quality assurance (December 2026)
+
+- Unit tests in random order, and 115 visual snapshots of plots
+- 100% line and branch coverage, and 100% coverage from examples and vignettes alone
+- Linting, formatting, spelling, link, pre-commit, and CRAN checks on Linux, macOS, and Windows
+- CodeQL scanning, workflows pinned to commits, and performance benchmarks before CRAN releases
+
 ## Topics
 
 - ggstatsplot
