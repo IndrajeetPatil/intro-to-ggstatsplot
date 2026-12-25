@@ -292,8 +292,8 @@
 
 /* A plot below a headline figure shares its column with other evidence. */
 .reveal .slides .figure-stat ~ .cell .cell-output-display img {
-  width: auto;
-  height: 285px;
+  width: 450px;
+  height: auto;
 }
 
 /* Stacked code-and-figure pairs share the slide height. */

@@ -141,7 +141,7 @@ Mermaid diagrams follow the dark theme:
 | Annotation | `canvas` | `underline`, dashed | `secondary` |
 | Group | `surface` | `hairline` | `secondary` |
 
-Charts about the project itself, such as the downloads chart, use a figure shape close to 3:2, keep axis text readable at slide size, and drop titles that repeat the slide.
+Charts about the project itself, such as the downloads chart, use a figure shape between 3:2 and 16:9, keep axis text readable at slide size, and drop titles that repeat the slide. Pictures stacked in one column share the same width.
 
 ## Do's and Don'ts
 
