@@ -22,7 +22,7 @@ just preview
 
 ## Acknowledgements
 
-The visual design is inspired by Vercel's [Next.js on Vercel](https://vercel.com/frameworks/nextjs) page, and its specification is in [DESIGN.md](DESIGN.md). This project is not affiliated with or endorsed by Vercel.
+The visual design is inspired by the dark theme of Vercel's [Next.js on Vercel](https://vercel.com/frameworks/nextjs) page, and its specification is in [DESIGN.md](DESIGN.md). This project is not affiliated with or endorsed by Vercel.
 
 Text is set in [Geist](https://vercel.com/font), used under the [SIL Open Font License 1.1](media/fonts/OFL.txt).
 

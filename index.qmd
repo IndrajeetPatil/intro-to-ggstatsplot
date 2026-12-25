@@ -3,7 +3,8 @@ author: "Indrajeet Patil"
 format:
   revealjs:
     css: style.css
-    theme: simple
+    theme: black
+    highlight-style: github-dark
     revealjs-plugins:
       - a11y
       - read-aloud
@@ -53,8 +54,8 @@ author-meta: "Indrajeet Patil"
 date-meta: "2024-12-18"
 lang: "en"
 dir: "ltr"
-image: "media/social-card.png"
-image-alt: "Title of the presentation, Statistical Visualizations with ggstatsplot, beside the package hexagon logo"
+image: "media/social-media-card.png"
+image-alt: "Preview image for presentation about ggstatsplot statistical visualizations"
 canonical-url: "https://www.indrapatil.com/intro-to-ggstatsplot/"
 ---
 
@@ -68,13 +69,15 @@ library(magrittr)
 set.seed(123)
 ```
 
-## Statistical Visualizations with {ggstatsplot}: A Biography {.hero background-image="media/wireframes/hexagon.svg" background-size="cover" background-position="right center"}
+## Statistical Visualizations with {ggstatsplot}: A Biography {.hero}
 
-:::: {.byline}
-![](media/logo.webp){width="72" fig-alt="ggstatsplot hexagonal logo: a person reading a book of statistics and plots."}
+::: {.mark}
+![](media/logo.webp){height="400" fig-alt="ggstatsplot hexagonal logo: a person reading a book of statistics and plots."}
+:::
 
+::: {.lede}
 Indrajeet Patil
-::::
+:::
 
 ::: footer
 Source code: [github.com/IndrajeetPatil/intro-to-ggstatsplot](https://github.com/IndrajeetPatil/intro-to-ggstatsplot)
@@ -84,7 +87,7 @@ Source code: [github.com/IndrajeetPatil/intro-to-ggstatsplot](https://github.com
 Welcome. I’m Indrajeet Patil, and this is a retrospective on the development of ggstatsplot. It follows both an R package and the engineering lessons that came from maintaining it. The source and examples are available through the repository link on this slide.
 :::
 
-# Genesis {background-image="media/wireframes/scatter.svg" background-size="cover" background-position="right center"}
+# Genesis
 
 ::: {.lede}
 Why a new software?
@@ -143,7 +146,7 @@ and more...
 During my academic work, research on reporting errors, the interpretation of non-significant results, and the replication crisis highlighted recurring problems. I wanted to reduce transcription, report effect sizes with uncertainty, and make inspection of the data part of the analysis. The “This is fine” illustration captures the discomfort that prompted that response.
 :::
 
-# Proposal {background-image="media/wireframes/violin.svg" background-size="cover" background-position="right center"}
+# Proposal
 
 ::: {.lede}
 Information-rich, ready-made statistical visualizations
@@ -207,7 +210,7 @@ Using **ready-made plots** lowers the effort needed for visualizing data!
 The grammar of graphics offers flexibility, but building the same combination of layers and annotations repeatedly takes work. Ready-made plots address that recurring work. They aim to make a useful first visualisation easier to produce, while still allowing later customisation.
 :::
 
-# Action Plan {background-image="media/wireframes/boxplot.svg" background-size="cover" background-position="right center"}
+# Action Plan
 
 ::: {.lede}
 `{ggstatsplot}` was born!
@@ -285,7 +288,7 @@ The between-groups example compares sepal length across iris species. One call c
 The gallery shows that the same idea extends to several kinds of analysis: distributions, correlations, categorical comparisons, and model coefficients. The appendix contains more detailed examples of those functions.
 :::
 
-# Promised Land {background-image="media/wireframes/coefficients.svg" background-size="cover" background-position="right center"}
+# Promised Land
 
 ::: {.lede}
 Does it deliver?
@@ -372,7 +375,7 @@ Follows **best practices** in data visualization and statistical reporting!
 The defaults draw on guidance for both visualisation and statistical reporting. The aim is to make useful information available together: the data, the estimate, uncertainty, and the test result. An analyst still needs to decide which information is appropriate for the intended audience.
 :::
 
-# Impact {background-image="media/wireframes/histogram.svg" background-size="cover" background-position="right center"}
+# Impact
 
 ::: {.lede}
 *I can haz users?!*
@@ -457,7 +460,7 @@ Sources (December 2026): [cranlogs](https://cranlogs.r-pkg.org/downloads/total/2
 The figures on this slide capture adoption through downloads, repository interest, and academic citations. They also record recognition through the SIPS Mission Award in 2020. The headline figures were collected in December 2026, while the download chart is refreshed whenever the slides are built.
 :::
 
-# Pleasant Side Effects {background-image="media/wireframes/hexagon.svg" background-size="cover" background-position="right center"}
+# Pleasant Side Effects
 
 ::: {.lede}
 *Maybe the real treasure was the skills we acquired along the way!*
@@ -474,6 +477,8 @@ Breaking down the monolith: $20K_{(2017)} \rightarrow 1.7K_{(2026)}$ lines of co
 :::
 
 ::: {.stage}
+
+::::: {.diagram}
 
 ```{mermaid}
 %%| echo: false
@@ -505,15 +510,16 @@ flowchart LR
     statsExpressions --> bayestestR
     
     %% Styling using custom colours
-    style easystats fill:#f2f2f2,stroke:#e5e5e5,color:#171717
+    style easystats fill:#EED3B1
     
-    classDef main fill:#171717,stroke:#171717,color:#ffffff
-    classDef default fill:#ffffff,stroke:#c9c9c9,color:#171717
-    classDef note fill:#fafafa,stroke:#8f8f8f,color:#4d4d4d,stroke-dasharray: 5 5
+    classDef main fill:#FCF596,stroke:#333,stroke-width:3px
+    classDef note fill:#ffffff,stroke:#333,stroke-width:1px,stroke-dasharray: 5 5
     
     class ggstatsplot main
     class note note
 ```
+
+:::::
 
 :::
 
@@ -651,6 +657,8 @@ Communication is another part of maintenance. The related presentations explain 
 
 ::: {.stage}
 
+::::: {.diagram}
+
 ```{mermaid}
 %%| label: "biography"
 %%| echo: false
@@ -669,15 +677,17 @@ graph LR
     SoftSkills --> Leadership[Leadership]
     SoftSkills --> Communication[Communication]
 
-    %% Styling
-    classDef mainNode fill:#171717,stroke:#171717,color:#ffffff
-    classDef broadSkillNode fill:#e9f4ff,stroke:#52a8ff,color:#171717
-    classDef skillNode fill:#ffffff,stroke:#c9c9c9,color:#171717
+    %% Styling using colourblind-friendly palette
+    classDef mainNode fill:#FCF596,stroke:#000000,stroke-width:3px
+    classDef broardSkillNode fill:#D0E8C5,stroke:#333,stroke-width:1px
+    classDef skillNode fill:#ffffff,stroke:#333,stroke-width:1px,stroke-dasharray: 5 5
 
     class Project mainNode
-    class TechSkills,SoftSkills broadSkillNode
+    class TechSkills,SoftSkills broardSkillNode
     class CodeQuality,ArchDesign,TechDebt,Collab,Leadership,Communication skillNode
 ```
+
+:::::
 
 :::
 
@@ -695,7 +705,7 @@ The biography diagram has two branches. One concerns technical skills such as ar
 The central idea is to bring visual exploration and statistical reporting together through an interface that is practical to use. Maintaining that interface also requires engineering discipline and community work. The package is both a tool for analysis and an ongoing software project.
 :::
 
-# Thank You {background-image="media/wireframes/hexagon.svg" background-size="cover" background-position="right center"}
+# Thank You
 
 ::: {.lede}
 Happy visualizing and reporting!
@@ -721,13 +731,13 @@ sessioninfo::session_info(include_base = TRUE)
 This slide records the software environment used to render the examples. Package versions and platform details help another person understand the conditions of a result and investigate differences when reproducing it.
 :::
 
-# Appendix {background-image="media/wireframes/scatter.svg" background-size="cover" background-position="right center"}
+# Appendix
 
 ::: {.notes}
 The appendix offers a closer look at individual plot types, grouped analyses, customisation, and the statistical approaches available. Each example connects an analytical question with its input and output.
 :::
 
-# Examples of other functions {background-image="media/wireframes/violin.svg" background-size="cover" background-position="right center"}
+# Examples of other functions
 
 ::: {.notes}
 The function gallery starts with several common analytical situations. Each slide shows how the corresponding function brings a plot and a statistical summary together.
@@ -1076,7 +1086,7 @@ ggcoefstats(mod)
 The coefficient plot summarises parameters from a fitted model. Points and intervals show estimates and uncertainty, with supporting model information alongside them. Support for different model classes makes the same visual approach available across a range of modelling situations.
 :::
 
-# *grouped\_* variants {background-image="media/wireframes/boxplot.svg" background-size="cover" background-position="right center"}
+# *grouped\_* variants
 
 ::: {.lede}
 Iterating over a grouping variable
@@ -1120,7 +1130,7 @@ grouped_ggpiestats(
 In this example, transmission type defines the subsets of the cars dataset. A pie chart is produced for each subset and the results are combined. The grouped functions follow the same general idea for other supported plot types.
 :::
 
-# Customizability {background-image="media/wireframes/histogram.svg" background-size="cover" background-position="right center"}
+# Customizability
 
 ::: {.lede}
 "What if I don't like the default plots?"
@@ -1312,7 +1322,7 @@ suppressWarnings(print(ggiraphExtra::ggSpine(
 Sometimes the default output contains more information than the figure needs. Statistical annotations and comparison displays can be reduced or turned off. An extracted summary can also be reused in another visualisation when that better serves the intended explanation.
 :::
 
-# `{ggstatsplot}`: Details about statistical reporting {background-image="media/wireframes/coefficients.svg" background-size="cover" background-position="right center"}
+# `{ggstatsplot}`: Details about statistical reporting
 
 ::: {.notes}
 The next section looks more closely at the statistical approaches behind these displays. A consistent interface makes them easier to compare, but it does not make the approaches interchangeable for every question.

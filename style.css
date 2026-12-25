@@ -14,12 +14,12 @@
 }
 
 :root {
-  --canvas: #fafafa;
-  --surface: #ffffff;
-  --ink: #171717;
-  --secondary: #4d4d4d;
-  --hairline: #e5e5e5;
-  --blue: #0068d6;
+  --canvas: #000000;
+  --surface: #0a0a0a;
+  --ink: #ededed;
+  --secondary: #a1a1a1;
+  --hairline: #2e2e2e;
+  --blue: #52a8ff;
 
   --r-background-color: var(--canvas);
   --r-main-font: "Geist", Arial, sans-serif;
@@ -31,7 +31,16 @@
   --r-link-color: var(--ink);
   --r-link-color-hover: var(--blue);
 
-  --mermaid-font-family: "Geist", Arial, sans-serif;
+  /* Diagrams keep their light palette, on a white panel. */
+  --mermaid-bg-color: #ffffff;
+  --mermaid-edge-color: #999999;
+  --mermaid-fg-color: #000000;
+  --mermaid-fg-color--lighter: #1a1a1a;
+  --mermaid-fg-color--lightest: #333333;
+  --mermaid-label-bg-color: #ffffff;
+  --mermaid-label-fg-color: #2a76dd;
+  --mermaid-node-bg-color: rgb(42 118 221 / 10%);
+  --mermaid-node-fg-color: #000000;
 }
 
 /* Base typography */
@@ -100,7 +109,7 @@
 .reveal .footer a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: #8f8f8f;
+  text-decoration-color: #707070;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -119,14 +128,28 @@
 }
 
 /* Hero and section dividers. The repeated class outranks Quarto's title-slide
-   sizing; the text column stops where the wireframe begins. */
+   sizing. Reveal copies slide classes to the matching background element. */
+.reveal .slide-background.hero .slide-background-content,
+.reveal .slide-background.title-slide .slide-background-content {
+  background-image:
+    linear-gradient(to bottom, transparent 20%, var(--canvas) 85%),
+    conic-gradient(
+      from 158deg at 78% -12%,
+      transparent 0deg,
+      rgb(200 210 255 / 26%) 10deg,
+      rgb(200 210 255 / 6%) 21deg,
+      rgb(200 210 255 / 20%) 32deg,
+      transparent 44deg
+    );
+}
+
 .reveal.reveal.reveal .slides section.title-slide h1 {
-  font-size: 80px;
+  font-size: 96px;
 }
 
 .reveal .slides section.title-slide h1,
 .reveal .slides section.title-slide > .lede {
-  max-width: 46%;
+  max-width: 75%;
 }
 
 .reveal .slides section.title-slide {
@@ -139,28 +162,24 @@
 }
 
 .reveal .slides section.hero h2 {
-  max-width: 50%;
-  margin: 110px 0 32px;
+  max-width: 56%;
+  margin: 130px 0 32px;
   font-size: 76px;
 }
 
-.reveal .byline {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.reveal .slides .mark {
+  position: absolute;
+  top: 120px;
+  right: 60px;
 }
 
-.reveal .slides .byline p {
+.reveal .slides .mark p {
   margin: 0;
-  color: var(--secondary);
-  font-size: 24px;
 }
 
-.reveal .slides .byline img {
+.reveal .slides .mark img {
   display: block;
-  width: 72px;
-  height: auto;
-  margin: 0;
+  filter: drop-shadow(0 0 60px rgb(200 210 255 / 28%));
 }
 
 .reveal.reveal.reveal .slides section.closing h1 {
@@ -175,7 +194,7 @@
 /* Grey running text whose key phrases are set in ink. */
 .reveal .slides section .statement p {
   max-width: 1040px;
-  color: #666666;
+  color: var(--secondary);
   font-size: 38px;
   font-weight: 450;
   line-height: 1.3;
@@ -260,6 +279,11 @@
 .reveal .slides section .prose p {
   color: var(--secondary);
   font-size: 22px;
+}
+
+/* Plots keep the white background they are drawn on. */
+.reveal .slides .cell-output-display:has(img) {
+  background: #ffffff;
 }
 
 /* Leave room for the code block above a figure. */
@@ -447,7 +471,12 @@
   pre
   code.has-line-highlights
   > span.highlight-line {
-  background-color: #e9f4ff;
+  background-color: #10233d;
+}
+
+/* The highlight theme's comment grey is too dim on these surfaces. */
+.reveal .slides div.sourceCode code span.co {
+  color: var(--secondary);
 }
 
 /* Tables */
@@ -498,6 +527,12 @@
 }
 
 /* Diagrams */
+.reveal .slides .diagram {
+  padding: 16px;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
 .reveal .slides .mermaid svg {
   display: block;
   margin: 0 auto;
@@ -507,7 +542,7 @@
 .reveal .slides svg .nodeLabel p,
 .reveal .slides svg .cluster-label p {
   margin: 0;
-  color: inherit;
+  color: #222222 !important;
   line-height: 1.5;
   white-space: nowrap;
 }
@@ -536,7 +571,7 @@
 }
 
 .reveal .slide-menu-button .fa-bars::before {
-  filter: grayscale(1) brightness(0.4);
+  filter: brightness(0) invert(0.9);
 }
 
 .reveal button.read-aloud-button {
@@ -547,14 +582,7 @@
   border-radius: 999px;
 }
 
-/* Portrait screens: the wireframe moves below the text instead of behind it.
-   Reveal sets these background properties inline, hence !important. */
 @media (orientation: portrait) {
-  .reveal .slide-background-content {
-    background-position: right bottom !important;
-    background-size: auto 44% !important;
-  }
-
   .reveal .footer {
     box-sizing: border-box;
     padding-inline: 48px;

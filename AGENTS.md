@@ -15,6 +15,9 @@ the build.
   `style` attributes, and reuse the colours defined in `DESIGN.md`; do not
   invent new ones. New widgets follow the naming patterns already in
   `style.css`.
+- **Existing visuals.** A restyle leaves the files in `media/`, the plots, and
+  the Mermaid diagrams as they are, and adds no new artwork, unless the owner
+  asks for it.
 - **Image sizing.** Automatic stretching is off (`auto-stretch: false`), so
   every image sits in a `.frame` with an explicit `height` or `width`. Check
   image visibility in both the slide view and native `?view=scroll` when
