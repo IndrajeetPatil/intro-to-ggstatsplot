@@ -421,7 +421,7 @@ The impact section looks at how the project has been used and recognised. Downlo
 
 :::{.callout-tip collapse=false appearance='default' icon=true}
 
-## Total downloads > **800K** (97 percentile)
+## Total downloads > **820K** (95th percentile)
 
 ```{r}
 #| label: "cran_downloads"
@@ -452,7 +452,7 @@ p_downloads +
 Second most starred `{ggplot2}`-extension!
 :::
 
-![](media/ggstats-stars.webp){.relative fig-align="center" fig-alt="GitHub repository card for ggstatsplot showing about two thousand stars and 190 forks in the captured snapshot."}
+![](media/ggstats-stars.webp){.relative fig-align="center" width="300" fig-alt="GitHub repository card for ggstatsplot showing 2.2 thousand stars and 198 forks."}
 
 :::
 
@@ -462,7 +462,7 @@ Second most starred `{ggplot2}`-extension!
 
 :::{.callout-tip collapse=false appearance='default' icon=true}
 
-## Total citations > **1400**
+## Total citations > **1700**
 
 From publications across a wide range of fields: <br>
 biology, medicine, psychology, economics, etc.
@@ -473,16 +473,18 @@ biology, medicine, psychology, economics, etc.
 **[Improving Psychological Science Award](https://improvingpsych.org/mission/awards/)** (2020)
 :::
 
-<br>
-
 :::
 
 :::
 
 ::::
 
+:::footer
+Sources (December 2026): [cranlogs](https://cranlogs.r-pkg.org/downloads/total/2018-04-03:2026-12-24/ggstatsplot), [packageRank](https://cran.r-project.org/package=packageRank), [GitHub](https://github.com/IndrajeetPatil/ggstatsplot), and [OpenAlex](https://api.openalex.org/works/doi:10.21105/joss.03167)
+:::
+
 ::: {.notes}
-The figures on this slide capture adoption through downloads, repository interest, and academic citations. They also record recognition through the SIPS Mission Award in 2020. These are the presentation's reported figures, rather than a live count of current usage.
+The figures on this slide capture adoption through downloads, repository interest, and academic citations. They also record recognition through the SIPS Mission Award in 2020. The headline figures were collected in December 2026, while the download chart is refreshed whenever the slides are built.
 :::
 
 # Pleasant Side Effects
@@ -495,7 +497,7 @@ Maintaining the package also changed how I worked. The next part of the story co
 
 ## Software Architecture {.smaller}
 
-Breaking down the monolith: $20K_{(2017)} \rightarrow 1K_{(2024)}$ lines of code
+Breaking down the monolith: $20K_{(2017)} \rightarrow 1.7K_{(2026)}$ lines of code
 
 ```{mermaid}
 %%| echo: false
@@ -535,6 +537,10 @@ flowchart LR
     class ggstatsplot main
     class note note
 ```
+
+:::footer
+2026 count: [`R/` directory at commit 97e2d48](https://github.com/IndrajeetPatil/ggstatsplot/tree/97e2d48841fa9d28b70341cd774a02bdfd389cdd/R), excluding comments and blank lines
+:::
 
 ::: {.notes}
 The architectural diagram shows statistical computation separated from the plotting interface. Ggstatsplot uses statsExpressions, which in turn builds on specialised packages in the easystats ecosystem. That separation makes responsibilities clearer and gives each part a more focused testing and maintenance task.
@@ -633,7 +639,7 @@ Contributing to upstream packages became part of maintaining the project well. T
 
 ## Healthy and active code base
 
-![](media/ggstats-contributions.webp){.relative fig-align="center" fig-alt="GitHub contribution chart showing sustained development of ggstatsplot from 2018 through 2024."}
+![](media/ggstats-contributions.webp){.relative fig-align="center" fig-alt="GitHub contribution chart for IndrajeetPatil, the top ggstatsplot contributor, showing 1,780 commits from 2018 through 2026."}
 
 ![](media/pr-qa.webp){.relative fig-align="center" fig-alt="GitHub pull request status reporting that all 24 checks have passed."}
 
@@ -642,6 +648,10 @@ Contributing to upstream packages became part of maintaining the project well. T
 :::
 
 ::::
+
+:::footer
+Source (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors)
+:::
 
 ::: {.notes}
 Automated checks support that maintenance: tests, coverage, linting, formatting, link checks, and checks across platforms. The activity and check figures shown here are a record of that practice. Green checks provide useful feedback, while review remains necessary to decide whether a change is right.
@@ -777,7 +787,7 @@ ggwithinstats(
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
@@ -827,7 +837,7 @@ gghistostats(
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
@@ -877,7 +887,7 @@ ggdotplotstats(
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
@@ -926,7 +936,7 @@ ggscatterstats(
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
@@ -969,7 +979,7 @@ ggcorrmat(dplyr::starwars)
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
@@ -1570,7 +1580,7 @@ The data-science workflow moves between transformation, visualisation, and model
 
 ## Community Involvement {.smaller}
 
-- 11 contributors
+- 15 contributors (including bots)
 
 - 7 reverse dependencies
 
@@ -1583,6 +1593,10 @@ The data-science workflow moves between transformation, visualisation, and model
 - Usage in a wide [range of fields](https://scholar.google.com/scholar?hl=en&scisbd=1&as_sdt=0%2C22&q=ggstatsplot&btnG=): psychology, biology, medicine, economics, etc.
 
 - Usage in data science training programs
+
+:::footer
+Sources (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors) and [CRAN reverse dependencies](https://cran.r-project.org/package=ggstatsplot)
+:::
 
 ::: {.notes}
 Community participation includes code contributions, downstream packages, tutorials, and questions from users. The counts shown here are a snapshot of that activity. The broader point is that a package develops through the work and experience of people beyond its original author.
