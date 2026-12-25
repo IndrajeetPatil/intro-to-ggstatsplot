@@ -538,6 +538,10 @@ flowchart LR
     class note note
 ```
 
+:::footer
+2026 count: [`R/` directory at commit 97e2d48](https://github.com/IndrajeetPatil/ggstatsplot/tree/97e2d48841fa9d28b70341cd774a02bdfd389cdd/R), excluding comments and blank lines
+:::
+
 ::: {.notes}
 The architectural diagram shows statistical computation separated from the plotting interface. Ggstatsplot uses statsExpressions, which in turn builds on specialised packages in the easystats ecosystem. That separation makes responsibilities clearer and gives each part a more focused testing and maintenance task.
 :::
