@@ -101,21 +101,13 @@ The story begins with a question: why create another visualisation package when 
 
 :::: {.columns}
 
-::: {.column .quotes width='50%'}
+::: {.column .points width='50%'}
 
-[External Stimulus]{.label}
+**Reporting errors.** "half of all published psychology papers contained at least one *p*-value that was inconsistent"^[[(Nuijten et al., *Behavior Research Methods*, 2016)](https://link.springer.com/article/10.3758/s13428-015-0664-2)]
 
-**Reporting errors**
+**Interpretation errors.** "in 72% of cases, nonsignificant results were misinterpreted [to mean] that effect was absent"^[[(Aczel et al., *AMPPS*, 2018)](https://journals.sagepub.com/doi/pdf/10.1177/2515245918773742)]
 
-> "half of all published psychology papers contained at least one *p*-value that was inconsistent"^[[(Nuijten et al., *Behavior Research Methods*, 2016)](https://link.springer.com/article/10.3758/s13428-015-0664-2)]
-
-**Interpretation errors**
-
-> "in 72% of cases, nonsignificant results were misinterpreted [to mean] that effect was absent"^[[(Aczel et al., *AMPPS*, 2018)](https://journals.sagepub.com/doi/pdf/10.1177/2515245918773742)]
-
-**Replication crisis**
-
-> "39% of effects were subjectively rated to have replicated the original result"^[[Open Science Collaboration, *Science*, 2015](https://www.science.org/doi/10.1126/science.aac4716)]
+**Replication crisis.** "39% of effects were subjectively rated to have replicated the original result"^[[Open Science Collaboration, *Science*, 2015](https://www.science.org/doi/10.1126/science.aac4716)]
 
 and more...
 
@@ -123,13 +115,11 @@ and more...
 
 ::: {.column width='50%'}
 
-[Internal Response]{.label}
-
 ::::: {.frame}
 ![](media/this-is-fine.webp){height="230" fig-alt="A dog sits in a burning room saying, This is fine, illustrating complacency amid research problems."}
 :::::
 
-[How to:]{.label}
+How to:
 
 - avoid reporting errors?
 - improve quality of statistical reporting?
@@ -240,8 +230,6 @@ E.g., for hypothesis about differences *between* groups
 - Bayesian hypothesis-testing
 - Bayesian estimation
 
-[Statistical approaches available]{.label}
-
 ::: {.pills}
 - Parametric
 - Non-parametric
@@ -342,8 +330,6 @@ A paragraph of statistics takes care to assemble and can hide the shape of the d
 
 ::::: {.column width='36%'}
 
-[Data Visualization]{.label}
-
 ::: {.frame}
 ![](media/dataviz.webp){height="430" fig-alt="Covers of visualization references by Stephen Few, Edward Tufte, William Cleveland, and Claus Wilke that inform the plotting defaults."}
 :::
@@ -351,8 +337,6 @@ A paragraph of statistics takes care to assemble and can hide the shape of the d
 :::::
 
 ::::: {.column width='64%'}
-
-[Statistical Reporting]{.label}
 
 ::: {.frame}
 ![](media/stats_reporting_format.webp){height="430" fig-alt="Annotated statistical reporting templates identify test statistics, significance, effect sizes, uncertainty intervals, sample sizes, Bayes factors, and priors."}
@@ -391,10 +375,8 @@ The impact section looks at how the project has been used and recognised. Downlo
 
 ::::: {.column width='50%'}
 
-[Total downloads]{.label}
-
 ::: {.figure-stat}
-**> 820K** 95th percentile
+**> 820K** total downloads (95th percentile)
 :::
 
 ```{r}
@@ -434,10 +416,8 @@ p_downloads +
 
 ::::: {.column width='50%'}
 
-[Total citations]{.label}
-
 ::: {.figure-stat}
-**> 1700** from publications across a wide range of fields: biology, medicine, psychology, economics, etc.
+**> 1700** total citations from publications across a wide range of fields: biology, medicine, psychology, economics, etc.
 :::
 
 ::: {.frame}
@@ -539,8 +519,6 @@ While re-architecting `{ggstatsplot}`, I started contributing upstream.
 
 :::: {.context}
 
-[Making it a habit]{.label}
-
 - co-maintainer of `{ggsignif}`
 - contributor to `{WRS2}`, `{ggcorrplot}`
 - co-author of `{lintr}` (linter for R)
@@ -550,10 +528,12 @@ While re-architecting `{ggstatsplot}`, I started contributing upstream.
 
 ::::: {.stage}
 
-[As part of `{easystats}` core team]{.label}
-
 ::: {.frame}
 ![](media/easystats_logo_wall.webp){height="310" fig-alt="Logos of the easystats packages, including insight, parameters, performance, effectsize, bayestestR, correlation, see, report, modelbased, and datawizard."}
+:::
+
+::: {.caption}
+As part of **`{easystats}` core team**
 :::
 
 ::: {.grid}
@@ -576,6 +556,10 @@ Contributing to upstream packages became part of maintaining the project well. T
 
 ## Quality Assurance {.split}
 
+::: {.lede}
+Healthy and active code base, with CI checks (GitHub Actions)
+:::
+
 :::: {.context}
 
 > "The only way to go fast, is to go well."
@@ -589,8 +573,6 @@ Robert C. Martin
 :::::: {.columns}
 
 ::::: {.column width='50%'}
-
-[CI Checks (GitHub Actions)]{.label}
 
 - Unit tests (random-order)
 - Code coverage (100%)
@@ -606,8 +588,6 @@ Robert C. Martin
 :::::
 
 ::::: {.column width='50%'}
-
-[Healthy and active code base]{.label}
 
 ::: {.frame}
 ![](media/ggstats-contributions.webp){width="100%" fig-alt="GitHub contribution chart for IndrajeetPatil, the top ggstatsplot contributor, showing 1,780 commits from 2018 through 2026."}
@@ -751,8 +731,6 @@ Hypothesis about group differences: repeated measures design
 
 :::: {.context}
 
-[Defaults]{.label}
-
 - raw data + distributions
 - descriptive statistics
 - inferential statistics
@@ -760,8 +738,6 @@ Hypothesis about group differences: repeated measures design
 - pairwise comparisons
 - Bayesian hypothesis-testing
 - Bayesian estimation
-
-[Statistical approaches available]{.label}
 
 ::: {.pills}
 - Parametric
@@ -798,8 +774,6 @@ Distribution of a numeric variable
 
 :::: {.context}
 
-[Defaults]{.label}
-
 - counts + proportion for bins
 - descriptive statistics
 - inferential statistics
@@ -807,8 +781,6 @@ Distribution of a numeric variable
 - pairwise comparisons
 - Bayesian hypothesis-testing
 - Bayesian estimation
-
-[Statistical approaches available]{.label}
 
 ::: {.pills}
 - Parametric
@@ -845,16 +817,12 @@ Labeled numeric variable
 
 :::: {.context}
 
-[Defaults]{.label}
-
 - descriptive statistics
 - inferential statistics
 - effect size + uncertainty
 - pairwise comparisons
 - Bayesian hypothesis-testing
 - Bayesian estimation
-
-[Statistical approaches available]{.label}
 
 ::: {.pills}
 - Parametric
@@ -892,16 +860,12 @@ Hypothesis about correlation: Two numeric variables
 
 :::: {.context}
 
-[Defaults]{.label}
-
 - joint distribution
 - marginal distribution
 - effect size + uncertainty
 - pairwise comparisons
 - Bayesian hypothesis-testing
 - Bayesian estimation
-
-[Statistical approaches available]{.label}
 
 ::: {.pills}
 - Parametric
@@ -938,14 +902,10 @@ Hypothesis about correlation: Multiple numeric variables
 
 :::: {.context}
 
-[Defaults]{.label}
-
 - inferential statistics
 - effect size + uncertainty
 - careful handling of `NA`s
 - partial correlations
-
-[Statistical approaches available]{.label}
 
 ::: {.pills}
 - Parametric
@@ -977,8 +937,6 @@ Hypothesis about composition of categorical variables
 :::
 
 :::: {.context}
-
-[Defaults]{.label}
 
 - descriptive statistics
 - inferential statistics
@@ -1016,8 +974,6 @@ Hypothesis about composition of categorical variables
 
 :::: {.context}
 
-[Defaults]{.label}
-
 - descriptive statistics
 - inferential statistics
 - effect size + uncertainty
@@ -1053,8 +1009,6 @@ Hypothesis about regression coefficients
 :::
 
 :::: {.context}
-
-[Defaults]{.label}
 
 - estimate + uncertainty
 - inferential statistics ($t$, $z$, $F$, $\chi^2$)
@@ -1099,8 +1053,6 @@ Grouped variants repeat an analysis across the levels of a grouping variable. Th
 ## *grouped\_* functions {.split}
 
 :::: {.context}
-
-[Available `grouped_` variants]{.label}
 
 - `grouped_ggbetweenstats()`
 - `grouped_ggwithinstats()`
@@ -1430,10 +1382,12 @@ The type argument selects a statistical approach in the examples. This reduces t
 
 ::::: {.column width='50%'}
 
-[Hunting for packages]{.label}
-
 ::: {.frame}
 ![](media/packages.gif){height="230" fig-alt="A worker struggles with many packages on a loading platform, illustrating the burden of coordinating many statistical packages."}
+:::
+
+::: {.caption}
+**Hunting for packages**
 :::
 
 - for inferential statistics (`{stats}`)
@@ -1448,10 +1402,12 @@ The type argument selects a statistical approach in the examples. This reduces t
 
 ::::: {.column width='50%'}
 
-[Inconsistent APIs]{.label}
-
 ::: {.frame}
 ![](media/monkey.gif){height="230" fig-alt="A monkey uses a laptop, humorously illustrating the frustration of doing repetitive analysis manually."}
+:::
+
+::: {.caption}
+**Inconsistent APIs**
 :::
 
 - accepts data frame, vector, matrix?
@@ -1556,9 +1512,11 @@ Community participation includes code contributions, downstream packages, tutori
 
 ## A grain of salt {.split}
 
-:::: {.context}
+::: {.lede}
+The "Golem of Prague" problem
+:::
 
-[The "Golem of Prague" problem]{.label}
+:::: {.context}
 
 > Promotes mindless application of statistical tests.
 

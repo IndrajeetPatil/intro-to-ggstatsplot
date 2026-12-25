@@ -79,15 +79,14 @@
   letter-spacing: -0.06em;
 }
 
-/* Small grey labels above a block of content. */
+/* Subheads that tell two blocks of content apart. */
 .reveal .slides section .label {
   display: block;
   margin: 0 0 12px;
-  color: var(--secondary);
-  font-size: 18px;
+  color: var(--ink);
+  font-size: 20px;
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0;
 }
 
 .reveal .slides section p:has(> .label:only-child) {
@@ -310,6 +309,10 @@
   font-size: 20px;
 }
 
+.reveal .slides .caption:has(+ ul, + .grid) {
+  margin-bottom: 12px;
+}
+
 .reveal .caption strong {
   color: var(--ink);
   font-weight: 500;
@@ -381,13 +384,34 @@
   letter-spacing: -0.02em;
 }
 
-.reveal .slides section .quotes p:has(> strong:only-child) {
-  margin-bottom: 4px;
-  font-size: 18px;
+/* Quoted findings: the topic runs into the quotation. */
+.reveal .slides section .points > p {
+  margin: 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--secondary);
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 
-.reveal .quotes strong {
+.reveal .slides section .points > p:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.reveal .points strong {
+  color: var(--ink);
   font-weight: 500;
+}
+
+.reveal .slides sup {
+  font-size: 0.6em;
+  line-height: 0;
+}
+
+.reveal .slides .footnote-ref {
+  margin-left: 2px;
 }
 
 /* Headline figures */

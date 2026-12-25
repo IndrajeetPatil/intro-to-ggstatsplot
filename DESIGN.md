@@ -42,7 +42,7 @@ typography:
     lineHeight: 1.5
   label:
     fontFamily: Geist, Arial, sans-serif
-    fontSize: 18px
+    fontSize: 20px
     fontWeight: 500
   mono:
     fontFamily: Geist Mono, Menlo, monospace
@@ -89,7 +89,7 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 | `canvas` | `#000000` | Slide background |
 | `surface` | `#0a0a0a` | Frames, code blocks, and pills |
 | `ink` | `#ededed` | Headings, lists, and key phrases |
-| `secondary` | `#a1a1a1` | Ledes, labels, captions, code comments, and footers |
+| `secondary` | `#a1a1a1` | Ledes, captions, code comments, and footers |
 | `underline` | `#707070` | Link underlines |
 | `hairline` | `#2e2e2e` | One-pixel borders and list dividers |
 | `paper` | `#ffffff` | Panels behind plots and Mermaid diagrams |
@@ -107,7 +107,7 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 
 - **Hero and section dividers:** large type on the left, with the beam falling on the right.
 - **Split (`.split`):** the heading, `.lede`, and `.context` stack in the left third, and `.stage` holds the evidence in the right two-thirds.
-- **Columns:** equal halves for comparisons, with one `.label` above each.
+- **Columns:** halves for comparisons, with a `.label` above each only when the content does not explain itself.
 
 ## Components
 
@@ -116,7 +116,8 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 | `.frame` | Near-black, hairline-bordered container for a picture or table |
 | `.diagram` | White panel for a Mermaid diagram |
 | `.mark` | The logo on the title slide |
-| `.label` | Small grey title above a block |
+| `.label` | Subhead that tells two columns or examples apart; not an eyebrow above a single block |
+| `.points` | Quoted findings with a run-in topic in ink, divided by hairlines |
 | `.caption` | Takeaway below a frame, with its key phrase in bold |
 | `.pills` | Short, unordered options |
 | `.figure-stat` | A headline number and its qualifier |
