@@ -31,16 +31,15 @@
   --r-link-color: var(--ink);
   --r-link-color-hover: var(--blue);
 
-  /* Diagrams keep their light palette, on a white panel. */
-  --mermaid-bg-color: #ffffff;
-  --mermaid-edge-color: #999999;
-  --mermaid-fg-color: #000000;
-  --mermaid-fg-color--lighter: #1a1a1a;
-  --mermaid-fg-color--lightest: #333333;
-  --mermaid-label-bg-color: #ffffff;
-  --mermaid-label-fg-color: #2a76dd;
-  --mermaid-node-bg-color: rgb(42 118 221 / 10%);
-  --mermaid-node-fg-color: #000000;
+  --mermaid-bg-color: var(--canvas);
+  --mermaid-edge-color: #707070;
+  --mermaid-fg-color: var(--ink);
+  --mermaid-fg-color--lighter: var(--ink);
+  --mermaid-fg-color--lightest: var(--secondary);
+  --mermaid-label-bg-color: var(--canvas);
+  --mermaid-label-fg-color: var(--ink);
+  --mermaid-node-bg-color: #1f1f1f;
+  --mermaid-node-fg-color: var(--ink);
 }
 
 /* Base typography */
@@ -294,7 +293,7 @@
 /* A plot below a headline figure shares its column with other evidence. */
 .reveal .slides .figure-stat ~ .cell .cell-output-display img {
   width: auto;
-  height: 240px;
+  height: 285px;
 }
 
 /* Stacked code-and-figure pairs share the slide height. */
@@ -553,8 +552,8 @@
 /* Diagrams */
 .reveal .slides .diagram {
   padding: 16px;
+  border: 1px solid var(--hairline);
   border-radius: 6px;
-  background: #ffffff;
 }
 
 .reveal .slides .mermaid svg {
@@ -566,13 +565,19 @@
 .reveal .slides svg .nodeLabel p,
 .reveal .slides svg .cluster-label p {
   margin: 0;
-  color: #222222 !important;
+  color: inherit;
   line-height: 1.5;
   white-space: nowrap;
 }
 
 .reveal svg foreignObject {
   overflow: visible;
+}
+
+.reveal .slides svg foreignObject > div {
+  display: flex !important;
+  justify-content: center;
+  width: 100%;
 }
 
 /* Deck controls */

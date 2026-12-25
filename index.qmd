@@ -399,9 +399,12 @@ p_downloads <- plot(
 #| echo: false
 #| eval: true
 #| include: true
-p_downloads + 
-  ggplot2::labs(subtitle = NULL) + 
-  ggplot2::theme_minimal(base_size = 24)
+#| fig-width: 7
+#| fig-height: 4.7
+p_downloads +
+  ggplot2::labs(subtitle = NULL, x = NULL, y = "Daily downloads") +
+  ggplot2::theme_minimal(base_size = 16) +
+  ggplot2::theme(strip.text = ggplot2::element_blank())
 ```
 
 ::: {.frame}
@@ -490,10 +493,11 @@ flowchart LR
     statsExpressions --> bayestestR
     
     %% Styling using custom colours
-    style easystats fill:#EED3B1
+    style easystats fill:#0a0a0a,stroke:#2e2e2e,color:#a1a1a1
     
-    classDef main fill:#FCF596,stroke:#333,stroke-width:3px
-    classDef note fill:#ffffff,stroke:#333,stroke-width:1px,stroke-dasharray: 5 5
+    classDef default fill:#1f1f1f,stroke:#707070,color:#ededed
+    classDef main fill:#ededed,stroke:#ededed,color:#0a0a0a
+    classDef note fill:#000000,stroke:#707070,color:#a1a1a1,stroke-dasharray: 5 5
     
     class ggstatsplot main
     class note note
@@ -575,11 +579,15 @@ Robert C. Martin
 ::::: {.column width='50%'}
 
 - Unit tests (random-order)
-- Code coverage (100%)
+- Visual regression tests (115 plot snapshots)
+- Code coverage (100% of lines and branches)
+- Examples and vignettes alone also reach 100%
 - Linting (0 lints)
 - Formatting (0 issues)
-- Documentation (website, no link rot, plenty examples)
+- Documentation (website, spelling, no link rot, plenty examples)
 - Pre-commit hooks (0 issues)
+- Security (CodeQL, pinned workflows)
+- Performance benchmarks before CRAN releases
 - Zero user-facing warnings
 - Portability (Linux, macOS, Windows)
 - Robustness (dependencies, language versions)
@@ -604,11 +612,11 @@ Robert C. Martin
 ::::::::
 
 ::: footer
-Source (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors)
+Sources (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors), [workflows and snapshots at commit 97e2d48](https://github.com/IndrajeetPatil/ggstatsplot/tree/97e2d48841fa9d28b70341cd774a02bdfd389cdd), and [Codecov](https://app.codecov.io/gh/IndrajeetPatil/ggstatsplot)
 :::
 
 ::: {.notes}
-Automated checks support that maintenance: tests, coverage, linting, formatting, link checks, and checks across platforms. The activity and check figures shown here are a record of that practice. Green checks provide useful feedback, while review remains necessary to decide whether a change is right.
+Automated checks support that maintenance: tests, plot snapshots, coverage, linting, formatting, link checks, security scanning, and checks across platforms. Benchmarks run before each CRAN release. The activity and check figures shown here are a record of that practice. Green checks provide useful feedback, while review remains necessary to decide whether a change is right.
 :::
 
 ## Communication {.split}
@@ -657,13 +665,13 @@ graph LR
     SoftSkills --> Leadership[Leadership]
     SoftSkills --> Communication[Communication]
 
-    %% Styling using colourblind-friendly palette
-    classDef mainNode fill:#FCF596,stroke:#000000,stroke-width:3px
-    classDef broardSkillNode fill:#D0E8C5,stroke:#333,stroke-width:1px
-    classDef skillNode fill:#ffffff,stroke:#333,stroke-width:1px,stroke-dasharray: 5 5
+    %% Styling using the deck's palette
+    classDef mainNode fill:#ededed,stroke:#ededed,color:#0a0a0a
+    classDef broadSkillNode fill:#10233d,stroke:#52a8ff,color:#ededed
+    classDef skillNode fill:#1f1f1f,stroke:#707070,color:#ededed
 
     class Project mainNode
-    class TechSkills,SoftSkills broardSkillNode
+    class TechSkills,SoftSkills broadSkillNode
     class CodeQuality,ArchDesign,TechDebt,Collab,Leadership,Communication skillNode
 ```
 

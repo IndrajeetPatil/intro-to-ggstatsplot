@@ -12,6 +12,7 @@ colors:
   secondary: "#a1a1a1"
   underline: "#707070"
   hairline: "#2e2e2e"
+  node: "#1f1f1f"
   paper: "#ffffff"
   blue: "#52a8ff"
   blue-tint: "#10233d"
@@ -90,11 +91,12 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 | `surface` | `#0a0a0a` | Frames, code blocks, and pills |
 | `ink` | `#ededed` | Headings, lists, and key phrases |
 | `secondary` | `#a1a1a1` | Ledes, captions, code comments, and footers |
-| `underline` | `#707070` | Link underlines |
+| `underline` | `#707070` | Link underlines, and diagram node outlines and edges |
 | `hairline` | `#2e2e2e` | One-pixel borders and list dividers |
-| `paper` | `#ffffff` | Panels behind plots and Mermaid diagrams |
+| `node` | `#1f1f1f` | Diagram nodes |
+| `paper` | `#ffffff` | Panels behind plots |
 | `blue` | `#52a8ff` | Current fragment, link hover, and focus rings |
-| `blue-tint` | `#10233d` | Highlighted code lines |
+| `blue-tint` | `#10233d` | Highlighted code lines and secondary diagram nodes |
 | `beam` | `#c8d2ff` | Light beam and logo glow, at low opacity |
 
 ## Typography
@@ -114,7 +116,7 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 | Class | Purpose |
 | --- | --- |
 | `.frame` | Near-black, hairline-bordered container for a picture or table |
-| `.diagram` | White panel for a Mermaid diagram |
+| `.diagram` | Hairline-bordered panel for a Mermaid diagram |
 | `.mark` | The logo on the title slide |
 | `.label` | Subhead that tells two columns or examples apart; not an eyebrow above a single block |
 | `.points` | Quoted findings with a run-in topic in ink, divided by hairlines |
@@ -127,13 +129,26 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 
 ## Plots, pictures, and diagrams
 
-Plots, pictures, and Mermaid diagrams keep their own colours; the dark theme stops at their edges. Plots and diagrams are drawn for white paper, so they sit on white panels.
+Plots and pictures keep their own colours; the dark theme stops at their edges. Plots are drawn for white paper, so they sit on white panels.
+
+Mermaid diagrams follow the dark theme:
+
+| Role | Fill | Outline | Text |
+| --- | --- | --- | --- |
+| Main node, one per diagram | `ink` | `ink` | `surface` |
+| Secondary node | `blue-tint` | `blue` | `ink` |
+| Default node | `node` | `underline` | `ink` |
+| Annotation | `canvas` | `underline`, dashed | `secondary` |
+| Group | `surface` | `hairline` | `secondary` |
+
+Charts about the project itself, such as the downloads chart, use a figure shape close to 3:2, keep axis text readable at slide size, and drop titles that repeat the slide.
 
 ## Do's and Don'ts
 
 - **Do** put every picture in a frame, with an explicit image size.
 - **Do** check that a slide fits in 720 pixels with all fragments shown.
 - **Don't** add coloured cards, coloured borders, accent bars, or drop shadows.
-- **Don't** recolour, invert, regenerate, or replace plots, pictures, diagrams, or the social card to suit the theme.
+- **Don't** recolour, invert, regenerate, or replace package plots, pictures, or the social card to suit the theme.
 - **Don't** use emoji as icons; add a mask icon to `style.css` instead.
+- **Don't** put small eyebrow labels above content; let the title, lede, or caption carry the information.
 - **Don't** open a div with a level-three heading: Pandoc turns it into an extra slide. Use `.label`.
