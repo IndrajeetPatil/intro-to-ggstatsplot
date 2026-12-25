@@ -11,13 +11,14 @@ the build.
 - **Single-file deck.** All slides live in `index.qmd`; do not split it.
 - **Design specification.** The visual design follows [DESIGN.md](DESIGN.md).
   Respect it when creating or modifying slides, components, styling, colours,
-  and typography. Restyle through `style.css`. Inline `style` backgrounds on
-  fenced divs reuse colours already defined in `DESIGN.md` and `index.qmd`; do
-  not invent new ones. New widgets follow the naming patterns already in
+  and typography. Restyle through classes in `style.css`, not inline
+  `style` attributes, and reuse the colours defined in `DESIGN.md`; do not
+  invent new ones. New widgets follow the naming patterns already in
   `style.css`.
-- **Scroll-view image sizing.** Slides with top-level images that otherwise
-  collapse in native `?view=scroll` use `.nostretch` and an explicit image
-  `height`. Check image visibility in both views when editing them.
+- **Image sizing.** Automatic stretching is off (`auto-stretch: false`), so
+  every image sits in a `.frame` with an explicit `height` or `width`. Check
+  image visibility in both the slide view and native `?view=scroll` when
+  editing them.
 - **Sources.** Every factual claim has a source citation at the bottom of its
   slide in a small-font centred div. Keep this pattern.
 - **Spelling and punctuation.** Use British spelling in prose (colour, licence,

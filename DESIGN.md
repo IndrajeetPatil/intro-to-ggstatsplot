@@ -2,60 +2,71 @@
 version: alpha
 name: Statistical Visualizations with {ggstatsplot}
 description: >-
-  Scientific statistical visualization presentation design: crisp white canvas,
-  signature slate-navy inline code accents, warm peach and apricot overview
-  cards, and categorical pastel panels.
+  Monochrome presentation design inspired by Vercel's Next.js page: Geist type
+  with tight tracking, an off-white canvas, hairline frames, and blue wireframe
+  charts that cast light.
 colors:
-  primary: "#354478"
-  secondary: "#0758a8"
-  bg-canvas: "#ffffff"
-  text: "#222222"
-  muted: "#666666"
-  code-text: "#354478"
-  code-highlight-bg: "#f4f7fb"
-  code-highlight-border: "#315e86"
-  fragment-blue: "#0758a8"
-  card-peach: "#ffdca9"
-  card-apricot: "#fde7bb"
-  card-green: "#d0e8c5"
-  card-blue: "#d4f6ff"
-  card-pink: "#f0c1e1"
-  card-yellow: "#ffe31a"
+  canvas: "#fafafa"
+  surface: "#ffffff"
+  ink: "#171717"
+  secondary: "#4d4d4d"
+  statement: "#666666"
+  underline: "#8f8f8f"
+  hairline: "#e5e5e5"
+  tint: "#f2f2f2"
+  diagram-line: "#c9c9c9"
+  blue: "#0068d6"
+  blue-tint: "#e9f4ff"
+  wireframe: "#52a8ff"
 typography:
-  display:
-    fontFamily: News Cycle, Impact, sans-serif
-    fontSize: 2.1em
-    fontWeight: 700
+  hero:
+    fontFamily: Geist, Arial, sans-serif
+    fontSize: 76px
+    fontWeight: 450
+    lineHeight: 1
+    letterSpacing: -0.055em
+  section:
+    fontFamily: Geist, Arial, sans-serif
+    fontSize: 80px
+    fontWeight: 450
+    lineHeight: 1
+    letterSpacing: -0.055em
   heading:
-    fontFamily: News Cycle, Impact, sans-serif
-    fontSize: 1.4em
-    fontWeight: 700
-  body:
-    fontFamily: News Cycle, sans-serif
-    fontSize: 32px
+    fontFamily: Geist, Arial, sans-serif
+    fontSize: 48px
+    fontWeight: 450
+    lineHeight: 1
+    letterSpacing: -0.055em
+  lede:
+    fontFamily: Geist, Arial, sans-serif
+    fontSize: 22px
     fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: Geist, Arial, sans-serif
+    fontSize: 18px
+    fontWeight: 500
   mono:
-    fontFamily: monospace
+    fontFamily: Geist Mono, Menlo, monospace
+    fontSize: 16px
 rounded:
-  sm: 4px
-  pill: 25px
+  frame: 6px
+  pill: 999px
 components:
   page:
-    backgroundColor: "{colors.bg-canvas}"
-    textColor: "{colors.text}"
-  code-inline:
-    color: "{colors.code-text}"
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+  frame:
+    backgroundColor: "{colors.surface}"
+    borderColor: "{colors.hairline}"
+    rounded: "{rounded.frame}"
+    padding: 12px
+  pill:
+    backgroundColor: "{colors.surface}"
+    borderColor: "{colors.hairline}"
+    rounded: "{rounded.pill}"
   code-highlight:
-    backgroundColor: "{colors.code-highlight-bg}"
-    borderColor: "{colors.code-highlight-border}"
-  card-philosophy:
-    backgroundColor: "{colors.card-apricot}"
-    rounded: "{rounded.pill}"
-    padding: 20px
-  card-feature:
-    backgroundColor: "{colors.card-peach}"
-    rounded: "{rounded.pill}"
-    padding: 20px
+    backgroundColor: "{colors.blue-tint}"
 ---
 
 # DESIGN.md
@@ -64,42 +75,65 @@ The visual design specification of the Statistical Visualizations with {ggstatsp
 
 ## Overview
 
-The visual design is tailored for statistical communication and rich graphical output on a clean white canvas. It uses the RevealJS `simple` theme, customized with high-contrast slate-navy inline code styling (`#354478`), soft code highlight blocks (`#f4f7fb` with `#315e86` inset border), warm apricot and peach card containers (`#fde7bb` and `#ffdca9`), and soft pastel backings for statistical taxonomy.
+The design is inspired by Vercel's [Next.js on Vercel](https://vercel.com/frameworks/nextjs) page. The interface is monochrome, so the only saturated colours on a content slide come from the plots and pictures being discussed.
 
-The presentation format is Quarto RevealJS (`theme: simple`). Custom styles are defined in `style.css` and mirrored in the front matter above.
+The one expressive element is the **wireframe**: a statistical chart drawn in thin blue outlines that casts light down the slide. The title slide holds violin plots inside the package's hexagon, and section dividers use other chart types.
+
+The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: simple`), restyled in `style.css`. The front matter above mirrors the values used there.
 
 ## Colours
 
-- **Canvas & Typography:**
-  - `bg-canvas` (`#ffffff`): Crisp white presentation canvas.
-  - `text` (`#222222`): Deep charcoal text for primary readability.
-  - `muted` (`#666666`): Slide footer text, metadata, and citation references.
-- **Code & Syntax Accents:**
-  - `code-text` (`#354478`): Distinctive slate-navy tone for inline code elements.
-  - `code-highlight-bg` (`#f4f7fb`): Soft cool background for highlighted code lines.
-  - `code-highlight-border` (`#315e86`): Inset 3px solid indicator for active lines.
-  - `fragment-blue` (`#0758a8`): High-contrast blue for active step fragments.
-- **Card Containers:**
-  - `card-apricot` (`#fde7bb`) / `card-peach` (`#ffdca9`): Signature warm card panels for philosophy, API design, and package summaries (25px border radius).
-  - `card-green` (`#d0e8c5`): Parametric and robust statistical mode cards.
-  - `card-blue` (`#d4f6ff`): Non-parametric statistical mode cards.
-  - `card-pink` (`#f0c1e1`): Bayesian statistical mode cards.
-  - `card-yellow` (`#ffe31a`): Highlighted takeaway card.
+| Token | Value | Use |
+| --- | --- | --- |
+| `canvas` | `#fafafa` | Slide background |
+| `surface` | `#ffffff` | Frames, code blocks, and pills |
+| `ink` | `#171717` | Headings, lists, and key phrases |
+| `secondary` | `#4d4d4d` | Ledes, labels, captions, and footers |
+| `statement` | `#666666` | Running text of the conclusion |
+| `underline` | `#8f8f8f` | Link underlines and dashed diagram outlines |
+| `hairline` | `#e5e5e5` | One-pixel borders and list dividers |
+| `tint` | `#f2f2f2` | Diagram groups |
+| `diagram-line` | `#c9c9c9` | Diagram node outlines |
+| `blue` | `#0068d6` | Current fragment, link hover, and focus rings |
+| `blue-tint` | `#e9f4ff` | Highlighted code lines and secondary diagram nodes |
+| `wireframe` | `#52a8ff` | Wireframe artwork only; too light for text |
 
 ## Typography
 
-- **Headings & Body:** Default clean sans-serif stack from RevealJS `simple` (`News Cycle`, `Impact`, sans-serif).
-- **Code:** Monospace stack for R function calls, arguments, and statistical output formulas.
+- **Geist** sets all text, and **Geist Mono** sets code and function names. Both are self-hosted variable fonts in `media/fonts/`, next to their SIL Open Font License.
+- Headings use weight 450, line height 1, and tight negative tracking. They are never bold.
+- Hierarchy comes from size and from ink against grey, with weight 500 marking key phrases.
 
-## Layout & Components
+## Layout
 
-- **Statistical Graphics:** Executed ggplot2 figures render at high resolution (`fig-dpi: 300`) and are centered on slide canvases (`fig-align: center`).
-- **Cards:** Rounded pill containers (`border-radius: 25px; padding: 20px;`) with warm apricot/peach backings.
-- **Title & Overview Images:** Use `.nostretch` and explicit dimensions to maintain stable proportions in both linear and vertical scroll views.
+- **Hero and section dividers:** text stays in the left half; the wireframe fills the background on the right.
+- **Split (`.split`):** the heading, `.lede`, and `.context` stack in the left third, and `.stage` holds the evidence in the right two-thirds.
+- **Columns:** equal halves for comparisons, with one `.label` above each.
+
+## Components
+
+| Class | Purpose |
+| --- | --- |
+| `.frame` | White, hairline-bordered container for a figure, screenshot, or table; plot output gets it automatically |
+| `.label` | Small grey title above a block |
+| `.caption` | Takeaway below a frame, with its key phrase in bold |
+| `.pills` | Short, unordered options |
+| `.figure-stat` | A headline number and its qualifier |
+| `.statement` | Large grey text with key phrases in ink |
+| `.steps` | List whose current item turns blue |
+| `.paired`, `.compact` | Stacked code-and-figure rows, and smaller code |
+
+## Wireframes
+
+- The SVG files live in `media/wireframes/` and are set with `background-image` on the slide heading.
+- They share a 1600 × 900 canvas, a light source above the frame, `#52a8ff` outlines, and rays that fade to transparent.
+- They are decorative: never put information in them that the slide text does not carry.
 
 ## Do's and Don'ts
 
-- **Do** retain `theme: simple` in `index.qmd` front matter.
-- **Do** preserve `#354478` for inline code to maintain contrast against card backgrounds.
-- **Do** reuse the established apricot (`#fde7bb`) and peach (`#ffdca9`) card containers.
-- **Don't** introduce dark presentation canvases that clash with generated ggplot2 light themes.
+- **Do** put every raster image and plot in a frame, with an explicit image size.
+- **Do** check that a slide fits in 720 pixels with all fragments shown.
+- **Don't** add coloured cards, coloured borders, accent bars, or drop shadows.
+- **Don't** restyle the plots: they demonstrate the package's own defaults.
+- **Don't** use emoji as icons; add a mask icon to `style.css` instead.
+- **Don't** open a div with a level-three heading: Pandoc turns it into an extra slide. Use `.label`.
