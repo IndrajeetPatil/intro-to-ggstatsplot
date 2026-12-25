@@ -89,7 +89,7 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 | `canvas` | `#000000` | Slide background |
 | `surface` | `#0a0a0a` | Code blocks, pills, and diagram groups |
 | `ink` | `#ededed` | Headings, lists, and key phrases |
-| `secondary` | `#a1a1a1` | Ledes, captions, code comments, and footers |
+| `secondary` | `#a1a1a1` | Ledes, captions, code comments, footers, and footnotes |
 | `underline` | `#707070` | Link underlines, and diagram node outlines and edges |
 | `hairline` | `#2e2e2e` | Borders of code blocks and pills, and list and table dividers |
 | `node` | `#1f1f1f` | Diagram nodes |

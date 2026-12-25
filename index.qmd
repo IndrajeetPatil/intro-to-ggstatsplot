@@ -34,7 +34,6 @@ format:
     code-link: true
     fig-dpi: 300
     fig-align: center
-    reference-location: document
 execute:
   echo: true
   eval: true
@@ -107,7 +106,7 @@ The story begins with a question: why create another visualisation package when 
 
 **Interpretation errors.** "in 72% of cases, nonsignificant results were misinterpreted [to mean] that effect was absent"^[[(Aczel et al., *AMPPS*, 2018)](https://journals.sagepub.com/doi/pdf/10.1177/2515245918773742)]
 
-**Replication crisis.** "39% of effects were subjectively rated to have replicated the original result"^[[Open Science Collaboration, *Science*, 2015](https://www.science.org/doi/10.1126/science.aac4716)]
+**Replication crisis.** "39% of effects were subjectively rated to have replicated the original result"^[[(Open Science Collaboration, *Science*, 2015)](https://www.science.org/doi/10.1126/science.aac4716)]
 
 and more...
 
@@ -116,7 +115,7 @@ and more...
 ::: {.column width='50%'}
 
 ::::: {.picture}
-![](media/this-is-fine.webp){width="100%" fig-alt="A dog sits in a burning room saying, This is fine, illustrating complacency amid research problems."}
+![](media/this-is-fine.webp){width="85%" fig-alt="A dog sits in a burning room saying, This is fine, illustrating complacency amid research problems."}
 :::::
 
 How to:

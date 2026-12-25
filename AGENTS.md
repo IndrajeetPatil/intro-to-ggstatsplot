@@ -23,7 +23,9 @@ the build.
   image visibility in both the slide view and native `?view=scroll` when
   editing them.
 - **Sources.** Every factual claim has a source citation at the bottom of its
-  slide in a small-font centred div. Keep this pattern.
+  own slide: a `::: footer` line, or numbered footnotes (`^[...]`) when several
+  claims need separate sources. Never set `reference-location: document`, which
+  moves footnotes to a slide at the end.
 - **Spelling and punctuation.** Use British spelling in prose (colour, licence,
   catalogue, artefact) and the Oxford comma in lists of three or more. Leave
   code, identifiers, file names, URLs, quotations, and proper names (`license`

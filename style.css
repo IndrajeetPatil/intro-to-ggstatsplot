@@ -396,10 +396,6 @@
   line-height: 0;
 }
 
-.reveal .slides .footnote-ref {
-  margin-left: 2px;
-}
-
 /* Headline figures */
 .reveal .slides section .figure-stat p {
   min-height: 68px;
@@ -569,6 +565,17 @@
 .reveal .footer {
   color: var(--secondary);
   font-size: 15px;
+}
+
+/* Numbered footnotes match the source line in the footer. */
+.reveal .slides section .aside-footnotes li,
+.reveal .slides section .aside-footnotes p {
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+.reveal .slides section .aside-footnotes a {
+  color: inherit;
 }
 
 .reveal .slide-number,
