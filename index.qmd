@@ -115,8 +115,8 @@ and more...
 
 ::: {.column width='50%'}
 
-::::: {.frame}
-![](media/this-is-fine.webp){height="230" fig-alt="A dog sits in a burning room saying, This is fine, illustrating complacency amid research problems."}
+::::: {.picture}
+![](media/this-is-fine.webp){width="100%" fig-alt="A dog sits in a burning room saying, This is fine, illustrating complacency amid research problems."}
 :::::
 
 How to:
@@ -150,8 +150,8 @@ The proposal was to combine a visualisation and its statistical summary in one a
 
 ## A visualization with statistical summary
 
-::: {.frame}
-![](media/datasaurus.gif){height="430" fig-alt="Animated scatterplots change shape while their means, standard deviations, and correlation remain nearly identical, showing why summary statistics alone can mislead."}
+::: {.picture}
+![](media/datasaurus.gif){width="100%" fig-alt="Animated scatterplots change shape while their means, standard deviations, and correlation remain nearly identical, showing why summary statistics alone can mislead."}
 :::
 
 ::: {.caption}
@@ -172,7 +172,7 @@ The Datasaurus examples have very different shapes despite similar summary stati
 
 ::::: {.column width="50%"}
 
-::: {.frame}
+::: {.picture}
 ![](media/ggbooks.webp){height="380" fig-alt="Covers of The Grammar of Graphics by Leland Wilkinson and ggplot2: Elegant Graphics for Data Analysis by Hadley Wickham."}
 :::
 
@@ -184,7 +184,7 @@ The **grammar of graphics** framework can prepare **any** visualization! But bui
 
 ::::: {.column width="50%"}
 
-::: {.frame}
+::: {.picture}
 ![](media/cat_trademill.gif){height="380" fig-alt="A cat on a treadmill reaches for food labeled the plot I want, illustrating the effort of building plots manually."}
 :::
 
@@ -264,7 +264,7 @@ The between-groups example compares sepal length across iris species. One call c
 
 ## And there is more!
 
-::: {.frame}
+::: {.picture}
 ![](media/collage.webp){height="520" fig-alt="Examples of ggstatsplot output: stacked bars, regression coefficients, correlation matrix, histogram, grouped pie charts, and a scatterplot with marginal distributions."}
 :::
 
@@ -308,7 +308,7 @@ probable under the null hypothesis as compared to the alternative hypothesis. Th
 
 [With `{ggstatsplot}`]{.label}
 
-::: {.frame}
+::: {.picture}
 ![](media/after_ggstats.webp){height="440" fig-alt="Datasaurus scatterplot with marginal histograms, a fitted line, uncertainty band, and statistical annotations; the dinosaur shape reveals structure despite a near-zero correlation."}
 :::
 
@@ -330,7 +330,7 @@ A paragraph of statistics takes care to assemble and can hide the shape of the d
 
 ::::: {.column width='36%'}
 
-::: {.frame}
+::: {.picture}
 ![](media/dataviz.webp){height="430" fig-alt="Covers of visualization references by Stephen Few, Edward Tufte, William Cleveland, and Claus Wilke that inform the plotting defaults."}
 :::
 
@@ -338,7 +338,7 @@ A paragraph of statistics takes care to assemble and can hide the shape of the d
 
 ::::: {.column width='64%'}
 
-::: {.frame}
+::: {.picture}
 ![](media/stats_reporting_format.webp){height="430" fig-alt="Annotated statistical reporting templates identify test statistics, significance, effect sizes, uncertainty intervals, sample sizes, Bayes factors, and priors."}
 :::
 
@@ -407,7 +407,7 @@ p_downloads +
   ggplot2::theme(strip.text = ggplot2::element_blank())
 ```
 
-::: {.frame}
+::: {.picture}
 ![](media/ggstats-stars.webp){width="450" fig-alt="GitHub repository card for ggstatsplot showing 2.2 thousand stars and 198 forks."}
 :::
 
@@ -423,7 +423,7 @@ p_downloads +
 **> 1700** total citations from publications across a wide range of fields: biology, medicine, psychology, economics, etc.
 :::
 
-::: {.frame}
+::: {.picture}
 ![](media/ggstats-paper.webp){height="370" fig-alt="First page of the Journal of Open Source Software article Visualizations with statistical details: The ggstatsplot approach by Indrajeet Patil."}
 :::
 
@@ -460,8 +460,6 @@ Breaking down the monolith: $20K_{(2017)} \rightarrow 1.7K_{(2026)}$ lines of co
 :::
 
 ::: {.stage}
-
-::::: {.diagram}
 
 ```{mermaid}
 %%| echo: false
@@ -503,8 +501,6 @@ flowchart LR
     class note note
 ```
 
-:::::
-
 :::
 
 ::: footer
@@ -532,7 +528,7 @@ While re-architecting `{ggstatsplot}`, I started contributing upstream.
 
 ::::: {.stage}
 
-::: {.frame}
+::: {.picture}
 ![](media/easystats_logo_wall.webp){height="310" fig-alt="Logos of the easystats packages, including insight, parameters, performance, effectsize, bayestestR, correlation, see, report, modelbased, and datawizard."}
 :::
 
@@ -597,11 +593,11 @@ Robert C. Martin
 
 ::::: {.column width='50%'}
 
-::: {.frame}
+::: {.picture}
 ![](media/ggstats-contributions.webp){width="100%" fig-alt="GitHub contribution chart for IndrajeetPatil, the top ggstatsplot contributor, showing 1,780 commits from 2018 through 2026."}
 :::
 
-::: {.frame}
+::: {.picture}
 ![](media/pr-qa.webp){width="100%" fig-alt="GitHub pull request status reporting that all 24 checks have passed."}
 :::
 
@@ -627,7 +623,7 @@ Automated checks support that maintenance: tests, plot snapshots, coverage, lint
 
 :::: {.stage}
 
-::: {.frame}
+::: {.picture}
 ![](media/presentations.webp){width="100%" fig-alt="Four training decks cover preventive care, DRY development, naming, and snapshot testing for R packages."}
 :::
 
@@ -644,8 +640,6 @@ Communication is another part of maintenance. The related presentations explain 
 :::
 
 ::: {.stage}
-
-::::: {.diagram}
 
 ```{mermaid}
 %%| label: "biography"
@@ -674,8 +668,6 @@ graph LR
     class TechSkills,SoftSkills broadSkillNode
     class CodeQuality,ArchDesign,TechDebt,Collab,Leadership,Communication skillNode
 ```
-
-:::::
 
 :::
 
@@ -1290,8 +1282,6 @@ The next section looks more closely at the statistical approaches behind these d
 
 ## Supports different statistical approaches
 
-::: {.frame}
-
 | Functions | Description | Parametric | Non-parametric | Robust | Bayesian |
 | :-------- | :----------------- | :--- | :---- | :--- | :--- |
 | `ggbetweenstats()` | Between group comparisons | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
@@ -1303,8 +1293,6 @@ The next section looks more closely at the statistical approaches behind these d
 | `ggpiestats()`, `ggbarstats()` | Equal proportions for categorical variable levels | []{.icon .icon-check role="img" aria-label="Yes"} | NA | NA | []{.icon .icon-check role="img" aria-label="Yes"} |
 | `ggcoefstats()` | Regression modeling | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
 | `ggcoefstats()` | Random-effects meta-analysis | []{.icon .icon-check role="img" aria-label="Yes"} | NA | []{.icon .icon-check role="img" aria-label="Yes"} | []{.icon .icon-check role="img" aria-label="Yes"} |
-
-:::
 
 ::: {.notes}
 The compatibility table shows where parametric, non-parametric, robust, and Bayesian approaches are available. Some combinations do not apply to a particular kind of outcome or analysis. Use the table to understand the available choices before choosing a method.
@@ -1390,7 +1378,7 @@ The type argument selects a statistical approach in the examples. This reduces t
 
 ::::: {.column width='50%'}
 
-::: {.frame}
+::: {.picture}
 ![](media/packages.gif){height="230" fig-alt="A worker struggles with many packages on a loading platform, illustrating the burden of coordinating many statistical packages."}
 :::
 
@@ -1410,7 +1398,7 @@ The type argument selects a statistical approach in the examples. This reduces t
 
 ::::: {.column width='50%'}
 
-::: {.frame}
+::: {.picture}
 ![](media/monkey.gif){height="230" fig-alt="A monkey uses a laptop, humorously illustrating the frustration of doing repetitive analysis manually."}
 :::
 
@@ -1480,8 +1468,8 @@ The benefits include ready-made plots, less manual transcription, and clearer pr
 
 ## Simplified data analysis workflow
 
-::: {.frame}
-![](media/ds_workflow.webp){height="370" fig-alt="Data analysis proceeds from import and tidying into an iterative cycle of transformation, visualization, and modeling, followed by communication."}
+::: {.picture}
+![](media/ds_workflow.webp){width="100%" fig-alt="Data analysis proceeds from import and tidying into an iterative cycle of transformation, visualization, and modeling, followed by communication."}
 :::
 
 ::: {.caption}
@@ -1532,7 +1520,7 @@ The "Golem of Prague" problem
 
 :::: {.stage}
 
-::: {.frame}
+::: {.picture}
 ![](media/golem-problem.webp){width="100%" fig-alt="Richard McElreath’s Statistical Rethinking book beside an illustration of the Golem of Prague, warning that tools execute instructions without understanding intent."}
 :::
 

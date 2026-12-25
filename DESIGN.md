@@ -3,7 +3,7 @@ version: alpha
 name: Statistical Visualizations with {ggstatsplot}
 description: >-
   Dark, monochrome presentation design inspired by Vercel's Next.js page: Geist
-  type with tight tracking, a black canvas, hairline frames, and a cool white
+  type with tight tracking, a black canvas, unframed pictures, and a cool white
   beam of light on the title and section slides.
 colors:
   canvas: "#000000"
@@ -49,20 +49,19 @@ typography:
     fontFamily: Geist Mono, Menlo, monospace
     fontSize: 16px
 rounded:
-  frame: 6px
+  block: 6px
   pill: 999px
 components:
   page:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-  frame:
+  code-block:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.hairline}"
-    rounded: "{rounded.frame}"
-    padding: 12px
+    rounded: "{rounded.block}"
   plot:
     backgroundColor: "{colors.paper}"
-    rounded: "{rounded.frame}"
+    rounded: "{rounded.block}"
   pill:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.hairline}"
@@ -88,13 +87,13 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 | Token | Value | Use |
 | --- | --- | --- |
 | `canvas` | `#000000` | Slide background |
-| `surface` | `#0a0a0a` | Frames, code blocks, and pills |
+| `surface` | `#0a0a0a` | Code blocks, pills, and diagram groups |
 | `ink` | `#ededed` | Headings, lists, and key phrases |
 | `secondary` | `#a1a1a1` | Ledes, captions, code comments, and footers |
 | `underline` | `#707070` | Link underlines, and diagram node outlines and edges |
-| `hairline` | `#2e2e2e` | One-pixel borders and list dividers |
+| `hairline` | `#2e2e2e` | Borders of code blocks and pills, and list and table dividers |
 | `node` | `#1f1f1f` | Diagram nodes |
-| `paper` | `#ffffff` | Panels behind plots |
+| `paper` | `#ffffff` | Background the plots are drawn on |
 | `blue` | `#52a8ff` | Current fragment, link hover, and focus rings |
 | `blue-tint` | `#10233d` | Highlighted code lines and secondary diagram nodes |
 | `beam` | `#c8d2ff` | Light beam and logo glow, at low opacity |
@@ -115,12 +114,11 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 
 | Class | Purpose |
 | --- | --- |
-| `.frame` | Near-black, hairline-bordered container for a picture or table |
-| `.diagram` | Hairline-bordered panel for a Mermaid diagram |
+| `.picture` | A picture with an explicit size, placed directly on the canvas |
 | `.mark` | The logo on the title slide |
 | `.label` | Subhead that tells two columns or examples apart; not an eyebrow above a single block |
 | `.points` | Quoted findings with a run-in topic in ink, divided by hairlines |
-| `.caption` | Takeaway below a frame, with its key phrase in bold |
+| `.caption` | Takeaway below a picture, with its key phrase in bold |
 | `.pills` | Short, unordered options |
 | `.figure-stat` | A headline number and its qualifier |
 | `.statement` | Large grey text with key phrases in ink |
@@ -129,7 +127,7 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 
 ## Plots, pictures, and diagrams
 
-Plots and pictures keep their own colours; the dark theme stops at their edges. Plots are drawn for white paper, so they sit on white panels.
+Plots and pictures keep their own colours; the dark theme stops at their edges. Plots keep the white background they are drawn on. Pictures, plots, diagrams, and tables have no border, panel, or padding, and pictures and plots align left with the text.
 
 Mermaid diagrams follow the dark theme:
 
@@ -145,8 +143,9 @@ Charts about the project itself, such as the downloads chart, use a figure shape
 
 ## Do's and Don'ts
 
-- **Do** put every picture in a frame, with an explicit image size.
+- **Do** put every picture in a `.picture` div, with an explicit image size.
 - **Do** check that a slide fits in 720 pixels with all fragments shown.
+- **Don't** frame pictures, plots, diagrams, or tables: a border must separate or group something.
 - **Don't** add coloured cards, coloured borders, accent bars, or drop shadows.
 - **Don't** recolour, invert, regenerate, or replace package plots, pictures, or the social card to suit the theme.
 - **Don't** use emoji as icons; add a mask icon to `style.css` instead.

@@ -19,7 +19,7 @@ the build.
   they are, and adds no new artwork, unless the owner asks for it. Mermaid
   diagrams use the palette in `DESIGN.md`.
 - **Image sizing.** Automatic stretching is off (`auto-stretch: false`), so
-  every image sits in a `.frame` with an explicit `height` or `width`. Check
+  every image sits in a `.picture` div with an explicit `height` or `width`. Check
   image visibility in both the slide view and native `?view=scroll` when
   editing them.
 - **Sources.** Every factual claim has a source citation at the bottom of its

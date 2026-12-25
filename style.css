@@ -244,44 +244,31 @@
   margin-left: 0;
 }
 
-/* Frames hold evidence: a figure, a screenshot, or a table. */
-.reveal .slides img {
-  margin: 0;
-}
-
-.reveal .slides .frame,
+/* Pictures and plots sit directly on the canvas, aligned with the text. */
+.reveal .slides .picture,
 .reveal .slides .cell-output-display:has(img) {
-  box-sizing: border-box;
   margin: 0 0 14px;
-  padding: 12px;
-  overflow: hidden;
-  border: 1px solid var(--hairline);
-  border-radius: 6px;
-  background: var(--surface);
 }
 
-.reveal .slides .frame p,
+.reveal .slides .picture p,
 .reveal .slides .cell-output-display p {
   margin: 0;
-  text-align: center;
+  text-align: left;
 }
 
-.reveal .slides .frame img,
+.reveal .slides .picture img,
 .reveal .slides .cell-output-display img {
   display: block;
   max-width: 100%;
-  margin: 0 auto;
+  margin: 0;
+  border-radius: 6px;
+  object-fit: contain;
 }
 
 /* Running text that is itself the exhibit. */
 .reveal .slides section .prose p {
   color: var(--secondary);
   font-size: 22px;
-}
-
-/* Plots keep the white background they are drawn on. */
-.reveal .slides .cell-output-display:has(img) {
-  background: #ffffff;
 }
 
 /* Leave room for the code block above a figure. */
@@ -519,6 +506,10 @@
   vertical-align: middle;
 }
 
+.reveal .slides section table :is(th, td):first-child {
+  padding-left: 0;
+}
+
 .reveal .slides section table thead th {
   border-top: 0;
   color: var(--secondary);
@@ -550,12 +541,6 @@
 }
 
 /* Diagrams */
-.reveal .slides .diagram {
-  padding: 16px;
-  border: 1px solid var(--hairline);
-  border-radius: 6px;
-}
-
 .reveal .slides .mermaid svg {
   display: block;
   margin: 0 auto;
