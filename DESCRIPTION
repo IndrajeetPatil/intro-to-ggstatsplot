@@ -22,7 +22,7 @@ Depends:
     ggiraphExtra (>= 0.3.0),
     ggstatsplot (>= 1.1.4),
     ggthemes (>= 8.0.0),
-    knitr (>= 1.52),
+    knitr (>= 1.53),
     magrittr (>= 2.0.5),
     packageRank (>= 0.10.0),
     quarto (>= 1.5.1),
