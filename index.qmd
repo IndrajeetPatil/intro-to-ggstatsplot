@@ -324,41 +324,6 @@ probable under the null hypothesis as compared to the alternative hypothesis. Th
 A paragraph of statistics takes care to assemble and can hide the shape of the data. In the paired example, the plot immediately reveals a dinosaur-shaped pattern. Keeping the observations beside the analysis makes it easier to question what the summary alone appears to say.
 :::
 
-## Thoughtful Defaults
-
-:::::: {.columns}
-
-::::: {.column width='36%'}
-
-::: {.picture}
-![](media/dataviz.webp){height="430" fig-alt="Covers of visualization references by Stephen Few, Edward Tufte, William Cleveland, and Claus Wilke that inform the plotting defaults."}
-:::
-
-:::::
-
-::::: {.column width='64%'}
-
-::: {.picture}
-![](media/stats_reporting_format.webp){height="430" fig-alt="Annotated statistical reporting templates identify test statistics, significance, effect sizes, uncertainty intervals, sample sizes, Bayes factors, and priors."}
-:::
-
-:::::
-
-::::::
-
-::: {.caption}
-Follows **best practices** in data visualization and statistical reporting!
-:::
-
-::: footer
-[Doorn et al., 2020](https://link.springer.com/article/10.3758/s13423-020-01798-5) and
-[APA Manual](https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf)
-:::
-
-::: {.notes}
-The defaults draw on guidance for both visualisation and statistical reporting. The aim is to make useful information available together: the data, the estimate, uncertainty, and the test result. An analyst still needs to decide which information is appropriate for the intended audience.
-:::
-
 # Impact
 
 ::: {.lede}
