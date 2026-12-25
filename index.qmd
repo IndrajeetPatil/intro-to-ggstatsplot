@@ -777,7 +777,7 @@ ggwithinstats(
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
@@ -827,7 +827,7 @@ gghistostats(
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
@@ -877,7 +877,7 @@ ggdotplotstats(
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
@@ -926,7 +926,7 @@ ggscatterstats(
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
@@ -969,7 +969,7 @@ ggcorrmat(dplyr::starwars)
 **Statistical approaches available**
 
 -  parametric 
--  parametric 
+-  non-parametric 
 -  robust 
 -  Bayesian
 
