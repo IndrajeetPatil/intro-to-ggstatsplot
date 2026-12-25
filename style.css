@@ -265,6 +265,12 @@
   object-fit: contain;
 }
 
+/* Covers and artwork side by side, with the canvas showing between them. */
+.reveal .slides .covers p {
+  display: flex;
+  gap: 16px;
+}
+
 /* Running text that is itself the exhibit. */
 .reveal .slides section .prose p {
   color: var(--secondary);

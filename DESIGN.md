@@ -115,6 +115,7 @@ The deck is a 1280 × 720 Quarto RevealJS presentation (`theme: black`, `highlig
 | Class | Purpose |
 | --- | --- |
 | `.picture` | A picture with an explicit size, placed directly on the canvas |
+| `.covers` | Added to `.picture`: separate images in a row, with the canvas between them instead of a joined image on white |
 | `.mark` | The logo on the title slide |
 | `.label` | Subhead that tells two columns or examples apart; not an eyebrow above a single block |
 | `.points` | Quoted findings with a run-in topic in ink, divided by hairlines |
