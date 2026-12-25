@@ -718,11 +718,7 @@ Hypothesis about group differences: repeated measures design
 ```{r}
 #| label: "ggwithinstats_1"
 #| fig-alt: "Repeated-measures comparison of wine taste scores across wine types, showing individual observations and statistical summaries."
-ggwithinstats(
-  data = WRS2::WineTasting,
-  x = Wine,
-  y = Taste
-)
+ggwithinstats(WRS2::WineTasting, Wine, Taste)
 ```
 
 :::
@@ -761,11 +757,7 @@ Distribution of a numeric variable
 ```{r}
 #| label: "gghistostats_1"
 #| fig-alt: "Histogram of movie budgets, with descriptive and inferential statistics comparing the distribution with a reference value of 30."
-gghistostats(
-  data = movies_long,
-  x = budget,
-  test.value = 30 
-)
+gghistostats(movies_long, budget, test.value = 30)
 ```
 
 :::
@@ -803,12 +795,7 @@ Labeled numeric variable
 ```{r}
 #| label: "ggdotplotstats_1"
 #| fig-alt: "Movie budgets by genre, displayed as a labeled dot plot with statistical summaries and a reference value of 30."
-ggdotplotstats(
-  data = movies_long,
-  x = budget,
-  y = genre,
-  test.value = 30 
-)
+ggdotplotstats(movies_long, budget, genre, test.value = 30)
 ```
 
 :::
@@ -846,11 +833,7 @@ Hypothesis about correlation: Two numeric variables
 ```{r}
 #| label: "ggscatterstats_1"
 #| fig-alt: "Scatterplot of movie budget against rating, with marginal distributions, a fitted relationship, and correlation statistics."
-ggscatterstats(
-  data = movies_long,
-  x = budget,
-  y = rating
-)
+ggscatterstats(movies_long, budget, rating)
 ```
 
 :::
@@ -918,11 +901,7 @@ Hypothesis about composition of categorical variables
 ```{r}
 #| label: "ggpiestats_1"
 #| fig-alt: "Pie charts comparing transmission categories across cylinder groups in the mtcars dataset, with proportions and association statistics."
-ggpiestats(
-  data = mtcars,
-  x = am,
-  y = cyl
-)
+ggpiestats(mtcars, am, cyl)
 ```
 
 :::
@@ -954,11 +933,7 @@ Hypothesis about composition of categorical variables
 ```{r}
 #| label: "ggbarstats_1"
 #| fig-alt: "Stacked bar chart comparing transmission categories across cylinder groups in mtcars, with counts, proportions, and association statistics."
-ggbarstats(
-  data = mtcars,
-  x = am,
-  y = cyl
-)
+ggbarstats(mtcars, am, cyl)
 ```
 
 :::
@@ -991,10 +966,7 @@ Meta-analysis is also supported!
 ```{r}
 #| label: "ggcoefstats_1"
 #| fig-alt: "Regression coefficient estimates and uncertainty intervals for a model of movie ratings by MPAA category."
-mod <- lm(
-  formula = rating ~ mpaa,
-  data = movies_long
-)
+mod <- lm(rating ~ mpaa, movies_long)
 
 ggcoefstats(mod)
 ```
@@ -1034,11 +1006,7 @@ Grouped variants repeat an analysis across the levels of a grouping variable. Th
 
 ```{r grouped_1}
 #| fig-alt: "Pie charts of cylinder counts in mtcars, separately for automatic and manual transmission groups, with proportions and statistical summaries."
-grouped_ggpiestats(
-  data = mtcars,
-  x = cyl,
-  grouping.var = am 
-)
+grouped_ggpiestats(mtcars, cyl, grouping.var = am)
 ```
 
 :::
@@ -1067,11 +1035,9 @@ The defaults are starting choices, not a requirement to keep every visual and st
 
 [By changing **theme** and **palette**]{.label}
 
-```{.r code-line-numbers="5-6"}
+```{.r code-line-numbers="3-4"}
 ggbetweenstats(
-  data = movies_long,
-  x = mpaa,
-  y = rating,
+  movies_long, mpaa, rating,
   ggtheme = ggthemes::theme_economist(),
   palette = "wesanderson::Darjeeling2"
 )
@@ -1086,9 +1052,7 @@ ggbetweenstats(
 #| fig-alt: "Movie rating distributions by MPAA category, demonstrating a custom Economist theme and Darjeeling colour palette."
 #| echo: false
 ggbetweenstats(
-  data = movies_long,
-  x = mpaa,
-  y = rating,
+  movies_long, mpaa, rating,
   ggtheme = ggthemes::theme_economist(),
   palette = "wesanderson::Darjeeling2"
 )
@@ -1106,14 +1070,9 @@ ggbetweenstats(
 
 [By using `{ggplot2}` functions]{.label}
 
-```{.r code-line-numbers="7"}
-ggbetweenstats(
-  data = mtcars,
-  x = am,
-  y = wt,
-  type = "bayes"
-) +
-  scale_y_continuous(sec.axis = dup_axis()) 
+```{.r code-line-numbers="2"}
+ggbetweenstats(mtcars, am, wt, type = "bayes") +
+  scale_y_continuous(sec.axis = dup_axis())
 ```
 
 :::
@@ -1124,12 +1083,7 @@ ggbetweenstats(
 #| label: "ggbetweenstats_5"
 #| fig-alt: "Car weight distributions by transmission type, demonstrating Bayesian statistics and a duplicated vertical axis."
 #| echo: false
-ggbetweenstats(
-  data = mtcars,
-  x = am,
-  y = wt,
-  type = "bayes"
-) +
+ggbetweenstats(mtcars, am, wt, type = "bayes") +
   scale_y_continuous(sec.axis = dup_axis())
 ```
 
@@ -1151,11 +1105,9 @@ Themes and palettes can change the appearance, and the returned ggplot objects c
 
 [Get **only plots**]{.label}
 
-```{.r code-line-numbers="5-10"}
+```{.r code-line-numbers="3-8"}
 ggbetweenstats(
-  data = iris,
-  x = Species,
-  y = Sepal.Length,
+  iris, Species, Sepal.Length,
   # turn off statistical analysis
   centrality.plotting = FALSE, 
   results.subtitle = FALSE, 
@@ -1174,9 +1126,7 @@ ggbetweenstats(
 #| fig-alt: "Iris sepal length distributions by species with raw points and violin and box plots; statistical annotations and pairwise comparisons are turned off."
 #| echo: false
 ggbetweenstats(
-  data = iris,
-  x = Species,
-  y = Sepal.Length,
+  iris, Species, Sepal.Length,
   # turn off statistical analysis
   centrality.plotting = FALSE, 
   results.subtitle = FALSE, 
@@ -1198,15 +1148,12 @@ ggbetweenstats(
 
 [Get **only expressions**]{.label}
 
-```{.r code-line-numbers="4,6,10"}
-stats_expr <- ggpiestats(
-  Titanic_full, Survived, Sex,
-) %>% 
+```{.r code-line-numbers="2,4,7"}
+stats_expr <- ggpiestats(Titanic_full, Survived, Sex) %>%
   extract_subtitle()
 
 suppressWarnings(print(ggiraphExtra::ggSpine(
-  data = Titanic_full,
-  aes(x = Sex, fill = Survived)
+  Titanic_full, aes(Sex, fill = Survived)
 ) +
   labs(subtitle = stats_expr)))
 ```
@@ -1219,14 +1166,11 @@ suppressWarnings(print(ggiraphExtra::ggSpine(
 #| label: "ggpiestats_only_plot"
 #| fig-alt: "Mosaic-style plot of Titanic survival by sex, with a statistical expression extracted from ggpiestats used as the subtitle."
 #| echo: false
-stats_expr <- ggpiestats(
-  Titanic_full, Survived, Sex,
-) %>% 
+stats_expr <- ggpiestats(Titanic_full, Survived, Sex) %>%
   extract_subtitle()
 
 suppressWarnings(print(ggiraphExtra::ggSpine(
-  data = Titanic_full,
-  aes(x = Sex, fill = Survived)
+  Titanic_full, aes(Sex, fill = Survived)
 ) +
   labs(subtitle = stats_expr)))
 ```
@@ -1265,36 +1209,21 @@ The compatibility table shows where parametric, non-parametric, robust, and Baye
 
 ## Toggling statistical approaches
 
-:::: {.columns .compact}
+:::: {.columns}
 
 ::: {.column width='50%'}
 
 [Parametric]{.label}
 
-```{.r code-line-numbers="6,14,22"}
+```{.r}
 # anova
-ggbetweenstats(
-  data = mtcars,
-  x = cyl,
-  y = wt,
-  type = "p" 
-)
+ggbetweenstats(mtcars, cyl, wt, type = "p")
 
 # correlation analysis
-ggscatterstats(
-  data = mtcars,
-  x = wt,
-  y = mpg,
-  type = "p" 
-)
+ggscatterstats(mtcars, wt, mpg, type = "p")
 
 # t-test
-gghistostats(
-  data = mtcars,
-  x = wt,
-  test.value = 2,
-  type = "p" 
-)
+gghistostats(mtcars, wt, test.value = 2, type = "p")
 ```
 
 :::
@@ -1303,30 +1232,15 @@ gghistostats(
 
 [Non-parametric]{.label}
 
-```{.r code-line-numbers="6,14,22"}
+```{.r}
 # anova
-ggbetweenstats(
-  data = mtcars,
-  x = cyl,
-  y = wt,
-  type = "np" 
-)
+ggbetweenstats(mtcars, cyl, wt, type = "np")
 
 # correlation analysis
-ggscatterstats(
-  data = mtcars,
-  x = wt,
-  y = mpg,
-  type = "np" 
-)
+ggscatterstats(mtcars, wt, mpg, type = "np")
 
 # t-test
-gghistostats(
-  data = mtcars,
-  x = wt,
-  test.value = 2,
-  type = "np" 
-)
+gghistostats(mtcars, wt, test.value = 2, type = "np")
 ```
 
 :::

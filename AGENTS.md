@@ -43,6 +43,9 @@ the build.
   executed examples, and the existing execution settings: R chunks produce the
   plots and usage statistics. Declare every package a chunk uses in
   `DESCRIPTION`; `just install` and CI install R dependencies from it.
+- **Example calls.** Pass `data`, `x`, and `y` by position and name every other
+  argument, on one line when it fits. The displayed code and the chunk that
+  draws the plot stay identical.
 - **Discoverability files.** Update `meta-tags.html` when the title,
   description, or social card changes. Keep `llms-full.txt` in sync with the
   deck's content in the same change, without asking: add, rewrite, or remove

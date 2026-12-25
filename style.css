@@ -286,7 +286,7 @@
 /* Stacked code-and-figure pairs share the slide height. */
 .reveal .slides .paired .cell-output-display img {
   width: auto;
-  height: 250px;
+  height: 275px;
 }
 
 .reveal .slides section .caption p {
