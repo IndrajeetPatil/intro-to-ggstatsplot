@@ -452,7 +452,7 @@ p_downloads +
 Second most starred `{ggplot2}`-extension!
 :::
 
-![](media/ggstats-stars.webp){.relative fig-align="center" fig-alt="GitHub repository card for ggstatsplot showing 2.2 thousand stars and 198 forks."}
+![](media/ggstats-stars.webp){.relative fig-align="center" width="300" fig-alt="GitHub repository card for ggstatsplot showing 2.2 thousand stars and 198 forks."}
 
 :::
 
@@ -639,9 +639,9 @@ Contributing to upstream packages became part of maintaining the project well. T
 
 ## Healthy and active code base
 
-![](media/ggstats-contributions.webp){.relative fig-align="center" fig-alt="GitHub chart of commits over time, showing development of ggstatsplot from January 2018 through December 2026."}
+![](media/ggstats-contributions.webp){.relative fig-align="center" fig-alt="GitHub contribution chart for IndrajeetPatil, the top ggstatsplot contributor, showing 1,780 commits from 2018 through 2026."}
 
-![](media/pr-qa.webp){.relative fig-align="center" fig-alt="GitHub status for ggstatsplot pull request 1209: all checks have passed, with 22 successful and 5 skipped."}
+![](media/pr-qa.webp){.relative fig-align="center" fig-alt="GitHub pull request status reporting that all 24 checks have passed."}
 
 :::
 
@@ -650,7 +650,7 @@ Contributing to upstream packages became part of maintaining the project well. T
 ::::
 
 :::footer
-Sources (December 2026): [commit history](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors) and [checks for pull request #1209](https://github.com/IndrajeetPatil/ggstatsplot/pull/1209)
+Source (December 2026): [GitHub contributors](https://github.com/IndrajeetPatil/ggstatsplot/graphs/contributors)
 :::
 
 ::: {.notes}
